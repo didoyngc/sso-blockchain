@@ -1,0 +1,109 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="MSKÜ BİDB Didem YANGEÇ">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon.png">
+    <title>@ViewData["Title"]</title>
+    <link href="/assets/css/morris.css" rel="stylesheet">
+    <link href="/assets/css/jquery.toast.css" rel="stylesheet">
+    <link href="/eliteadmin/style.min.css" rel="stylesheet">
+    <link href="/eliteadmin/custom.css" rel="stylesheet">
+    <link href="/assets/css/oturumSecimi.css" rel="stylesheet">
+</head>
+
+
+
+<body class="skin-megna fixed-layout">
+    <div class="preloader">
+        <div class="loader">
+            <div class="loader__figure"></div>
+            <p class="loader__label"></p>
+        </div>
+    </div>
+
+    <div id="main-wrapper">
+        <header class="topbar">
+            <nav class="navbar top-navbar navbar-expand-md navbar-dark">
+                <div class="navbar-header">
+                    <a class="navbar-brand" href="/">
+                        <b>
+                            <img src="/assets/images/muLogo.png" alt="homepage" class="dark-logo">
+                            <img src="/assets/images/muLogoTransparent.png" alt="homepage" class="light-logo">
+                        </b>
+                        <span class="font-bold" style="color: #ebe4cf;">SKS </span><span class="font-light">Portal</span>
+                    </a>
+                </div>
+                <div class="navbar-collapse">
+                    <ul class="navbar-nav mr-auto"></ul>
+                    <ul class="navbar-nav my-lg-0">
+                        <!-- User Profile -->
+                        <li class="nav-item dropdown u-pro">
+                            <a class="nav-link dropdown-toggle waves-effect waves-dark profile-pic" href="" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="hidden-md-down mr-1"><span class="mr-2 ml-2">deneme</span><i class="fa fa-angle-down"></i></span> </a>
+                            <div class="dropdown-menu dropdown-menu-right animated flipInY">
+                                <a href="/Account/Logout" class="dropdown-item"><i class="fa fa-power-off"></i> Çıkış Yap</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+
+        <div class="page-wrapper mx-5">
+            <div class="container-fluid">
+               
+                    <div style="text-align: center; margin-top: 20px; margin-bottom: 50px;">
+                        <h1>Muğla Sıtkı Koçman Üniversitesi</h1>
+                        <h2>İlerlemek için Bir Hesap Seçiniz!</h2>
+                    </div>
+
+                    <div class="row">
+                        
+
+                            <div class="col-md-4">
+                                <div class="card" style="height:150px;" data-id="1">
+                                    
+                                    <div class="card-header" style="background-color:cornflowerblue">
+                                        <span class="m-b-0 text-white">deneme</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <p class="card-text">
+                                    <i class="mdi mdi-map-marker-radius"></i>deneme
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        
+                    </div>
+            </div>
+        </div>
+    </div>
+    <script src="/assets/js/jquery-3.2.1.min.js"></script>
+    <script src="/assets/js/popper.min.js"></script>
+    <script src="/assets/js/bootstrap.min.js"></script>
+    <script src="/eliteadmin/perfect-scrollbar.jquery.min.js"></script>
+    <script src="/eliteadmin/custom.js"></script>
+    <script src="/Asset/scripts/main.js"></script>
+    <script src="/assets/libs/select2/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $(".card").on("click", function () {
+                var urrId = $(this).data("id");
+                CallAjax("/Account/Select", `id=${urrId}`, ".preloader", function (response) {
+                    if (response.success) location.href = response.message;
+                    else ShowAlert(response.message);
+                });
+            })
+        });
+    </script>
+</body>
+</html>

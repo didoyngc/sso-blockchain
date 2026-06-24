@@ -1,0 +1,15 @@
+{
+  "name": "totp-postgres-baseline",
+  "version": "1.0.0",
+  "description": "Baseline PostgreSQL TOTP testing to compare with Fabric",
+  "main": "baseline_test.js",
+  "scripts": {
+    "benchmark": "node baseline_test.js",
+    "benchmark:rest": "node rest_baseline_benchmark.js"
+  },
+  "dependencies": {
+    "pg": "^8.11.3",
+    "otplib": "^12.0.1",
+    "crypto": "^1.0.1"
+  }
+}

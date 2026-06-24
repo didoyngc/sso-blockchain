@@ -1,0 +1,2 @@
+obj/Debug/net10.0/HyperledgerProtos/ledger/queryresult/KvQueryResult.cs: /Users/asimsinanyuksel/.nuget/packages/grpc.tools/2.68.1/build/native/include/google/protobuf/timestamp.proto\
+ HyperledgerProtos/ledger/queryresult/kv_query_result.proto

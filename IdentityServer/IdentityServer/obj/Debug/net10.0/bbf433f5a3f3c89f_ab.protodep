@@ -1,0 +1,4 @@
+obj/Debug/net10.0/HyperledgerProtos/orderer/Ab.cs \
+obj/Debug/net10.0/HyperledgerProtos/orderer/AbGrpc.cs: /Users/asimsinanyuksel/.nuget/packages/grpc.tools/2.68.1/build/native/include/google/protobuf/timestamp.proto\
+ HyperledgerProtos/common/common.proto\
+ HyperledgerProtos/orderer/ab.proto

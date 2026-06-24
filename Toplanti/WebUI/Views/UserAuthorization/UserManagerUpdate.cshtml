@@ -1,0 +1,34 @@
+﻿@model ManagersInfo
+<div class="row">
+    <div class="col-12">
+        <input type="hidden" value="@Model?.ManagerID" name="ManagerID" />
+        <div class="form-group row">
+            <label class="col-md-3">Departman: </label>
+            <div class="col-md-9">
+                <label>@Model.DepartmentName</label>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-md-3">Toplantı Türü: </label>
+            <div class="col-md-9">
+                <label>@Model.MeetingTypeName </label>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label class="col-md-3">Durumu: </label>
+            <div class="col-md-9">
+                <select class="form-control" name="Status" id="Status">
+                    <option value="True">Aktif</option>
+                    <option value="False">Pasif</option>
+                </select>
+            </div>
+        </div>
+
+    </div>
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+                    $("#Status option[value=@Model?.Status]").prop('selected', true);
+             });
+</script>

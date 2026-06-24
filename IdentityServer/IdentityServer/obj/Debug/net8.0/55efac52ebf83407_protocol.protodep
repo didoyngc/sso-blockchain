@@ -1,0 +1,10 @@
+obj/Debug/net8.0/HyperledgerProtos/discovery/Protocol.cs \
+obj/Debug/net8.0/HyperledgerProtos/discovery/ProtocolGrpc.cs: HyperledgerProtos/msp/msp_principal.proto\
+ HyperledgerProtos/common/policies.proto\
+ HyperledgerProtos/peer/policy.proto\
+ HyperledgerProtos/peer/collection.proto\
+ HyperledgerProtos/gossip/message.proto\
+ HyperledgerProtos/msp/msp_config.proto\
+ /Users/asimsinanyuksel/.nuget/packages/grpc.tools/2.68.1/build/native/include/google/protobuf/timestamp.proto\
+ HyperledgerProtos/peer/proposal_response.proto\
+ HyperledgerProtos/discovery/protocol.proto

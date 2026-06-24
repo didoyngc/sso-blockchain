@@ -1,0 +1,11 @@
+{
+  "name": "sso-fabric-totp-revision",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "benchmark": "node run-benchmarks.js",
+    "benchmark:reuse-network": "node run-benchmarks.js --skip-network",
+    "benchmark:quick": "node run-benchmarks.js --skip-network --skip-caliper --skip-postgres"
+  }
+}

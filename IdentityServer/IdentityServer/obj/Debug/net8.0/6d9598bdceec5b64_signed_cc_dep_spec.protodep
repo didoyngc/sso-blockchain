@@ -1,0 +1,5 @@
+obj/Debug/net8.0/HyperledgerProtos/peer/SignedCcDepSpec.cs: /Users/asimsinanyuksel/.nuget/packages/grpc.tools/2.68.1/build/native/include/google/protobuf/timestamp.proto\
+ HyperledgerProtos/msp/msp_principal.proto\
+ HyperledgerProtos/common/policies.proto\
+ HyperledgerProtos/peer/proposal_response.proto\
+ HyperledgerProtos/peer/signed_cc_dep_spec.proto

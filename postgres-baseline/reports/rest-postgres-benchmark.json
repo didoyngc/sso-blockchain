@@ -1,0 +1,220 @@
+{
+  "port": 3100,
+  "runs": 3,
+  "scenarios": [
+    {
+      "name": "250 TPS REST/PostgreSQL",
+      "tps": 250,
+      "requests": 500,
+      "runs": [
+        {
+          "run": 1,
+          "tpsTarget": 250,
+          "requests": 500,
+          "success": 500,
+          "fail": 0,
+          "throughput": 248.8800398208064,
+          "elapsedSeconds": 2.009,
+          "latencyMs": {
+            "average": 4.326882084000003,
+            "min": 0.74375,
+            "max": 47.785916,
+            "p95": 25.104083,
+            "p99": 40.646792
+          },
+          "resources": {
+            "samples": 16,
+            "averageCpuPercent": 30.083792267209425,
+            "maxCpuPercent": 150.5039156479395,
+            "averageMemoryMiB": 118.47838134765627,
+            "maxMemoryMiB": 128.26181640625
+          },
+          "errors": {}
+        },
+        {
+          "run": 2,
+          "tpsTarget": 250,
+          "requests": 500,
+          "success": 500,
+          "fail": 0,
+          "throughput": 248.13895781637714,
+          "elapsedSeconds": 2.015,
+          "latencyMs": {
+            "average": 1.9747684039999998,
+            "min": 0.701917,
+            "max": 30.327208,
+            "p95": 2.186792,
+            "p99": 29.637083
+          },
+          "resources": {
+            "samples": 16,
+            "averageCpuPercent": 21.381268602023265,
+            "maxCpuPercent": 90.69976212287833,
+            "averageMemoryMiB": 130.06927490234375,
+            "maxMemoryMiB": 130.983203125
+          },
+          "errors": {}
+        },
+        {
+          "run": 3,
+          "tpsTarget": 250,
+          "requests": 500,
+          "success": 500,
+          "fail": 0,
+          "throughput": 248.63252113376427,
+          "elapsedSeconds": 2.011,
+          "latencyMs": {
+            "average": 2.0615244380000006,
+            "min": 0.731542,
+            "max": 31.82875,
+            "p95": 2.756542,
+            "p99": 29.855209
+          },
+          "resources": {
+            "samples": 16,
+            "averageCpuPercent": 18.276948365225007,
+            "maxCpuPercent": 74.7484603167413,
+            "averageMemoryMiB": 131.22442016601565,
+            "maxMemoryMiB": 131.24814453125
+          },
+          "errors": {}
+        }
+      ],
+      "summary": {
+        "name": "250 TPS REST/PostgreSQL",
+        "tpsTarget": 250,
+        "requestsPerRun": 500,
+        "runs": 3,
+        "totalRequests": 1500,
+        "totalSuccess": 1500,
+        "totalFail": 0,
+        "throughputCI95": {
+          "mean": 248.55050625698263,
+          "halfWidth": 0.937308456804932,
+          "lower": 247.6131978001777,
+          "upper": 249.48781471378757
+        },
+        "avgLatencyCI95": {
+          "mean": 2.7877249753333344,
+          "halfWidth": 3.3132495583448076,
+          "lower": -0.5255245830114732,
+          "upper": 6.1009745336781425
+        },
+        "p95LatencyMs": 2.756542,
+        "p99LatencyMs": 29.855209,
+        "maxLatencyMs": 47.785916,
+        "avgCpuPercent": 23.2473364114859,
+        "maxCpuPercent": 150.5039156479395,
+        "avgMemoryMiB": 126.5906921386719,
+        "maxMemoryMiB": 131.24814453125
+      }
+    },
+    {
+      "name": "1000 TPS REST/PostgreSQL",
+      "tps": 1000,
+      "requests": 1000,
+      "runs": [
+        {
+          "run": 1,
+          "tpsTarget": 1000,
+          "requests": 1000,
+          "success": 1000,
+          "fail": 0,
+          "throughput": 921.6589861751153,
+          "elapsedSeconds": 1.085,
+          "latencyMs": {
+            "average": 1.8126652740000007,
+            "min": 0.514417,
+            "max": 28.733041,
+            "p95": 4.701166,
+            "p99": 23.938959
+          },
+          "resources": {
+            "samples": 9,
+            "averageCpuPercent": 39.81365107056445,
+            "maxCpuPercent": 108.50426718945378,
+            "averageMemoryMiB": 135.3511501736111,
+            "maxMemoryMiB": 135.493359375
+          },
+          "errors": {}
+        },
+        {
+          "run": 2,
+          "tpsTarget": 1000,
+          "requests": 1000,
+          "success": 1000,
+          "fail": 0,
+          "throughput": 926.7840593141798,
+          "elapsedSeconds": 1.079,
+          "latencyMs": {
+            "average": 1.6494403249999992,
+            "min": 0.473792,
+            "max": 25.525209,
+            "p95": 3.694125,
+            "p99": 23.711583
+          },
+          "resources": {
+            "samples": 9,
+            "averageCpuPercent": 32.46228603480117,
+            "maxCpuPercent": 78.30978341367951,
+            "averageMemoryMiB": 152.26353081597222,
+            "maxMemoryMiB": 152.35478515625
+          },
+          "errors": {}
+        },
+        {
+          "run": 3,
+          "tpsTarget": 1000,
+          "requests": 1000,
+          "success": 1000,
+          "fail": 0,
+          "throughput": 925.9259259259259,
+          "elapsedSeconds": 1.08,
+          "latencyMs": {
+            "average": 1.587103823000001,
+            "min": 0.489958,
+            "max": 25.860542,
+            "p95": 3.605458,
+            "p99": 23.262625
+          },
+          "resources": {
+            "samples": 9,
+            "averageCpuPercent": 29.423529940574042,
+            "maxCpuPercent": 76.4813381548958,
+            "averageMemoryMiB": 158.5995442708333,
+            "maxMemoryMiB": 158.66796875
+          },
+          "errors": {}
+        }
+      ],
+      "summary": {
+        "name": "1000 TPS REST/PostgreSQL",
+        "tpsTarget": 1000,
+        "requestsPerRun": 1000,
+        "runs": 3,
+        "totalRequests": 3000,
+        "totalSuccess": 3000,
+        "totalFail": 0,
+        "throughputCI95": {
+          "mean": 924.7896571384068,
+          "halfWidth": 6.819462558688563,
+          "lower": 917.9701945797183,
+          "upper": 931.6091196970954
+        },
+        "avgLatencyCI95": {
+          "mean": 1.6830698073333334,
+          "halfWidth": 0.28937686843445054,
+          "lower": 1.3936929388988828,
+          "upper": 1.972446675767784
+        },
+        "p95LatencyMs": 3.694125,
+        "p99LatencyMs": 23.711583,
+        "maxLatencyMs": 28.733041,
+        "avgCpuPercent": 33.89982234864655,
+        "maxCpuPercent": 108.50426718945378,
+        "avgMemoryMiB": 148.73807508680554,
+        "maxMemoryMiB": 158.66796875
+      }
+    }
+  ]
+}

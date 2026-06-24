@@ -1,0 +1,186 @@
+﻿.navbar-brand img { height: 40px; }
+.navbar-dark .navbar-nav .nav-link { color: #fff; }
+.card-header{ font-size:14px; }
+.scroll-sidebar { height: calc(100% - 90px); }
+.menu-bottom{
+    position:absolute;
+    bottom:0;
+    width:100%;
+}
+.avatar {
+    position: relative;
+    display: table-cell !important;
+    vertical-align: middle;
+    line-height: 1;
+    border-radius: 500px;
+    white-space: nowrap;
+    font-weight: 500;
+    background: #03a9f4;
+    text-align: center;
+}
+.clear-old {
+    display: block;
+    overflow: hidden;
+}
+.mini-sidebar .hidden-folded {
+    display: none;
+}
+.mini-sidebar .menu-bottom .float-left {
+    margin: 0 10px;
+}
+.fc{
+    font-size: 0.925rem 
+}
+.fc-header-toolbar {
+    margin-bottom: 0 !important;
+    padding: 0.9rem;
+    background: #e6e7ff;
+}
+/*.fc .fc-button {
+    border: 1px solid #fff;
+    background: transparent;
+    color: #fff;
+    text-shadow: none;
+    box-shadow: 0px 0px 10px rgb(255 255 255 / 40%);
+}
+.fc .fc-button:hover {
+    background: transparent;
+    opacity: 0.7;
+}*/
+th.fc-col-header-cell {
+    background: #9396e7 !important;
+    color: #fff !important;
+}
+.select2-container {
+    width: 100% !important;
+    padding: 0;
+}
+.reservationItem:hover {
+    background: #fdf3d5;
+}
+.text-underline {
+    text-decoration: underline;
+}
+.modal-body {
+    font-size: 0.850rem;
+}
+.fc-daygrid-dot-event .fc-event-title{
+    font-weight:500;
+}
+.table td, .table th {
+    padding: 5px !important;
+    vertical-align: middle;
+}
+#yetkiTanımlaIptal {
+    background-color: #bdbdbd;
+    color: rgba(0, 0, 0, 0.87);
+}
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+    background-color: #01c0c8 !important;
+    border-color: #01c0c8 !important;
+}
+#duzenleIptal {
+    background-color: #bdbdbd;
+    color: rgba(0, 0, 0, 0.87);
+}
+.form-group {
+    margin-bottom: 10px;
+}
+.form-group > label {
+    font-weight: 500;
+    color: #095052;
+}
+
+.notificationTitle {
+    font-size: large;
+    padding: 11px 20px 15px;
+    border-bottom: 1px solid #e9ecef;
+}
+.notificationClock {
+    font-size: smaller;
+    font-style: italic;
+}
+.notificationDetailHeader {
+    color: rgba(255, 255, 255, 0.87);
+    background-color: #4BC0C0;
+}
+.md-btn {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    position: relative;
+    outline: none;
+    border: 0;
+    border-radius: 3px;
+    padding: 6px;
+    display: inline-block;
+    white-space: nowrap;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-style: inherit;
+    font-variant: inherit;
+    font-size: inherit;
+    font-family: inherit;
+    line-height: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    overflow: hidden;
+    transition: box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.dangerBell {
+    position: relative;
+    top: -10px;
+    color: rgba(255, 255, 255, 0.87);
+    background-color: #ef193c;
+    border-radius: 500px;
+    padding: 0.05em 0.5em;
+    font-size: x-small;
+}
+.pagingBox {
+    padding: 0.5rem 0.75rem;
+    float: left;
+    margin-left: -1px;
+    line-height: 1.5;
+    border: 1px solid #afd1dc;
+    background: #e0edf1;
+    cursor: pointer;
+}
+.form-control-xs {
+    border-color: #afd1dc;
+    text-align: right;
+    padding: 0.35rem 0.35rem;
+    line-height: 1rem;
+    font-size: 0.875rem;
+    border-radius: 0.25rem;
+    display: block;
+    color: #55595c;
+    background-color: #fff;
+    background-image: none;
+    background-clip: padding-box;
+    border: 1px solid rgba(0,0,0,.15);
+}
+.a_txtpage {
+    padding: 4px !important;
+}
+
+.a_txtpage #txt_page {
+    width: 40px;
+}
+.openFileModal {
+    cursor: pointer;
+}
+@keyframes blinker {
+    50% {
+        opacity: 0;
+    }
+}
+
+.blink_me {
+    animation: blinker 1s linear infinite;
+}
+.puantaj {
+    width: 70px;
+    margin: 40px 20px 5px 10px;
+}

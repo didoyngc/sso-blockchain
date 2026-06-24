@@ -1,0 +1,788 @@
+﻿@{ Layout = "_MainLayout"; }
+@section styles {
+    <link href="/eliteadmin/dataTables/css/dataTables.bootstrap4.css" rel="stylesheet" />
+    <link href="/eliteadmin/dataTables/css/responsive.dataTables.min.css" rel="stylesheet" />
+    <link href="/assets/libs/bootstrap-datepicker/bootstrap-datepicker.min.css" rel="stylesheet" />
+    <link href="/assets/libs/bootstrap-datepicker/bootstrap-material-datetimepicker.css" rel="stylesheet" />
+    <link href="/assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="/assets/css/meeting.css" rel="stylesheet" />
+    <link href="/assets/css/chat-app-page.css" rel="stylesheet" />
+}
+
+<div class="row page-titles">
+    <div class="col-md-5 align-self-center">
+        <h4 class="text-themecolor">Toplantı Ekranı</h4>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card m-b-0">
+            <div class="chat-main-box">
+                <div class="chat-left-aside">
+                  <div class="open-panel"><i class="ti-angle-right"></i></div>
+                    <div class="chat-left-inner" style="height: 266px;">
+                         <div class="form-material form-group">
+                           <div class="input-group">
+                                 <input id="searchText" type="text" placeholder="Ara..." class="form-control" style="height: auto;padding: 4px 10px;
+"><div class="input-group-append">
+    <div id="meetingInsertId" class="btn btn-sm btn-success  pt-2"><i class="fas fa-plus-circle"></i>
+        </div></div>
+                                </div>
+                            </div>
+                            <div class="list-group chatonline" id="list-tab" role="tablist"></div>
+                    </div>
+                </div>
+                    <input type="hidden" value="" id="MeetingId" name="MeetingId" />
+                <div class="chat-right-aside">
+                    <div class="tab-content" id="nav-tabContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <div id="meetingUpdateModal" class="modal fade" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Toplantı Bilgi Girişi</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="form-group row">
+                            <label class="col-2 col-form-label">Sayı:</label>
+                            <div class="col-10">
+                                <input class="form-control" type="search" id="number" name="Number" required>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-2 col-form-label">Yer:</label>
+                            <div class="col-10">
+                                <input class="form-control" type="search" id="location" name="Location" required>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-2 col-form-label">Tarih-Saat:</label>
+                            <div class="col-10">
+                                <input type="text" id="Time" class="form-control date-format" name="Time" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="modal-footer">
+                    <div id="meetingInfoUpdateId" class="btn btn-success"><i class="fa fa-check"></i> Tamam</div>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="meetingFileModal" class="modal fade" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Dosya Ekleme</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-material form-group">
+                                <div class="input-group">
+                              <input id="FileName" name="FileName" type="text" placeholder="Dosya adı giriniz.." class="form-control fileClass" style="padding: 3px 8px;">
+                                    <div class="input-group-append">
+                                    <div class="btn btn-success" id="choose_file">Dosya Seç</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div id="meetingFileInsertId" class="btn btn-success"><i class="fa fa-check"></i> Tamam</div>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<div id="meetingFileUpdateModal" class="modal fade" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Dosya Düzenleme</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="form-material form-group">
+                            <div class="input-group">
+                                <input id="UpdateFileName" name="FileName" type="text" placeholder="Dosya adı giriniz.." class="form-control fileClass" style="padding: 3px 8px;">
+                                <div class="input-group-append">
+                                    <div class="btn btn-success" id="choose_updateFile">Dosya Seç</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div id="meetingFileUpdateId" class="btn btn-success"><i class="fa fa-check"></i> Tamam</div>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="meetingTopicsModal" class="modal fade" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Metin Girişi</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12 col-xs-12">
+                        <div class="input-group mb-3">
+                            <textarea class="form-control" rows="5" name="TopicText" id="TopicText"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-success" id="topicTextSubmit"> <i class="fa fa-check"></i> Kaydet</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="meetingMemberModal" class="modal fade" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Toplantı Üye Listesi Girişi</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+                <div class="form-group row" style="margin-bottom: 1px;margin-left: 10px;margin-right: 0px;margin-top: 5px;">
+                    <label class="col-x-4 mr-1">Toplantı Adı : </label> <label id="memberMeetingName"></label>
+                        </div>
+            <div class="form-group row" style="margin-left: 10px;margin-right: 0px;margin-bottom: -;">
+                <label class="col-x-4 mr-1">Raportör : </label> <label id="memberRaportor"></label>
+            </div>
+           
+            <div class="window_html" style="overflow: hidden; outline: none;" tabindex="5015">
+
+                <div data-spy="scroll" data-offset="0" class="position-relative mt-2" style="height: 371px; overflow: auto;">
+                    <div class="mal_left">
+                   
+                    <div class="left_upper">
+                        <div class="search_wrapper"><input type="text" id="search_uName"><i class="fa fa-search" id="searchImg"></i></div>
+                    </div>
+                    <div class="mal_man"><div class="ib bold" id="make_access">Yetkilileri Ata</div></div>
+                    <div data-spy="scroll" data-offset="0" class="position-relative mt-2" style="height: 300px; overflow: auto;">
+                   <div id="mal_container" style="overflow: hidden; outline: none;" tabindex="5016"></div>
+                    </div>
+                </div>
+                
+                <div class="mal_right">
+                        <div class="mal_rh ib bold">Raportör:</div>
+                        <div class="mal_rc ib" id="reporter_name" u_name=""></div>
+                        <div class="mal_rh ib bold">Üye Listesi</div>
+                        <div class="mal_rc ib" id="access_list"></div>
+                    
+                </div>
+
+            </div>
+            </div>
+            <div class="modal-footer">
+                <div id="meetingMemberInsertId" class="btn btn-success"><i class="fa fa-check"></i> Tamam</div>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* <form asp-action="MeetingMemberModalPost" asp-controller="Meetings" data-ajax-method="POST" data-ajax="true" data-ajax-update="formDetails" data-ajax-complete="OnComplete">
+    <div id="meetingMemberModal" class="modal fade" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Toplantı Üye Girişi</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success"> <i class="fa fa-check"></i> Kaydet</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form> *@
+
+<form asp-action="MeetingTempFileSavePost" asp-controller="Meetings" data-ajax-method="POST" enctype="multipart/form-data">
+    <div style="display:none;">
+        <input type='file' id='hiddenFile' name='hiddenFile'>
+        <input type='text' name='fn' id='fn_hidden'>
+        <input type='submit' id='submitFile' class='hidden'>
+    </div>
+</form>
+
+
+@section scripts {
+    <script src="/eliteadmin/dataTables/js/jquery.dataTables.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/dataTables.responsive.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/dataTables.buttons.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/buttons.flash.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/jszip.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/pdfmake.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/vfs_fonts.js"></script>
+    <script src="/eliteadmin/dataTables/js/buttons.html5.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/buttons.print.min.js"></script>
+    <script src="/eliteadmin/jqueryValidation/jquery.validate.min.js"></script>
+    <script src="/eliteadmin/jqueryValidation/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="/assets/libs/js/moment.js"></script>
+    <script src="/assets/libs/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+    <script src="/assets/libs/bootstrap-datepicker/bootstrap-material-datetimepicker.js"></script>
+    <script src="/assets/js/jquery.tablednd.js"></script>
+    <script src="/assets/js/jquery-ui.js"></script>
+    <script src="/assets/js/chat.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.date-format').bootstrapMaterialDatePicker({
+                format: 'DD/MM/YYYY HH:mm',
+                lang: 'tr'
+            });
+            $("#nav-tabContent").hide();
+            $("#sortable").sortable();
+          //  $("member_select").select2();
+            GetMeetingsPaging(0);
+            $('#searchText').keyup(function () {
+                var s = $(this).val();
+                if (timera != undefined) clearTimeout(timera);
+                timera = setTimeout(function () {
+                    GetMeetingsPaging(0);
+                }, 500);
+            });  
+        });
+
+        var timera = undefined;
+        function GetMeetingsPaging(id) {
+            var pfilter = $("#searchText").val();
+            CallAjax("/Meetings/PagingAllMeetingsInfo", `searchText=${pfilter}`, ".preloader", function (response) {
+                $(".passivable").each(function () {
+                    $(".passivable").addClass('passive');
+                });
+                var results = "";
+                if (response.data.length > 0) {
+                    for (var i = 0; i < response.data.length; i++) {
+                        var item = response.data[i];
+                        results += "<a class='list-group-item list-group-item-action' data-id='" + item.meetingID + "' id='list-list-" + item.meetingID + "' data-toggle='list' href='#list-" + item.meetingID + "' role='tab'>" + item.toplantiSayisi + " sayılı " + item.meetingTypeName + " Toplantısı <br>" + item.location + "<br><div style = 'margin-top:4px'><div style='display: inline-block;color: " + item.toplantiStatusColor + "'> " + item.toplantiStatus + " </div><div style='float: right;display: inline-block;'> " + item.stringTime + " </div></div></a>";
+                     }                 
+                }
+                else {
+                    results = "<div class='list-group' role='tablist'>Aradığınız kriterlere uygun sonuç bulunanamamıştır.</div>";
+                }
+                $("#list-tab").html(results);
+                $('.chat-left-inner > .chatonline, .chat-rbox').perfectScrollbar();
+                $("#sortable").sortable();
+               
+
+                $(".list-group .list-group-item").click(function (e) {
+                    var id = $(this).data("id");
+                    $("#MeetingId").val(id);
+                    GetMeetingsInfo(id);
+                });  
+                if (id > 0) {
+                    $("#list-list-" + id).click();
+                }
+                         
+                    $(".passivable").each(function () {
+                        $(".passivable").addClass('passive');
+                    });
+
+            }); 
+        }
+        function GetMeetingsInfo(id) {
+            CallAjax("/Meetings/GetMeetingsInfo", `id=${id}`, ".preloader", function (response) {
+                if (response.success) {
+                    var data = response.data;
+                    var reporterInfo = "";
+                    var resultsTwo = "";
+                    if (data.firstName!=null){
+                        reporterInfo = data.unvan + " " + data.firstName + " " + data.lastName;
+                    }
+                    resultsTwo += "<div class='tab-pane fade active show' id='details' role='tabpanel' aria-labelledby='list-" + data.meetingID + "' style='border: 1px solid #a1a0a0;padding: 15px;'><div class='form-group row' style='margin-bottom: 1px;'><label class='col-x-4'>Toplantı Adı:</label><div class='col-sm-8'><label>" + data.number + " sayılı " + data.meetingTypeName + " Toplantısı </label></div></div><div class='form-group row' style='margin-bottom: 1px;'><label class='col-x-4'>Toplantı Yeri:</label><div class='col-sm-8'><label>" + data.location + "</label></div></div><div class='form-group row' style='margin-bottom: 1px;'><label class='col-x-4'> Toplantı Tarihi: </label><div class='col-sm-8'><label>" + data.stringTime + " </label></div></div><div class='form-group row' style='margin-bottom: 1px;'><label class='col-x-4'>Raportör :</label><div class='col-sm-8'><label>" + reporterInfo + "</label></div></div><div class='form-group row' style='margin-bottom: 0px;'><div class='col-sm-12'><input type='hidden' id='meetingId' value='" + data.meetingID + "'/><i class='fas fa-times' id='meetingRemoveId' title='Toplantıyı Sil'></i><i class='fas fa-check mr-2' id='meetingReadyId' title='Toplantıyı Başlat'></i><i class='fas fa-pencil-alt mr-2' id='meetingInfosId' title='Toplantı Bilgileri'></i><i class='fas fa-user mr-2' id='memberListId' title='Üye Listesi'></i><i class='fas fa-save mr-2' id='meetingSaveId' title='Kaydet'></i></di></di></div>";
+                    var result_meeting_content = "<div class='meeting-content ui-sortable' style='height: 311px; overflow: hidden; outline: none;'><div id='sortable'>";
+                    if (data.topics.length > 0) {
+                        
+                        for (var j = 0; j < data.topics.length; j++) {
+                            
+                            var topicItem = data.topics[j];
+
+                            if (data.topics[j].topicFiles.length > 0) {
+                                var text = "";
+                                if (topicItem.topicText != null) {
+                                    text = topicItem.topicText;
+                                }
+                                result_meeting_content += "<div class='ui-state-default topic' a_id='" + topicItem.number + "'><div class='selected_agenda' data-id='" + topicItem.topicID + "'></div><div class='topic_text'>" + text + "</div><div class='topic_fc'>";
+                                for (var f = 0; f < data.topics[j].topicFiles.length; f++) {
+                                    var topicItemFile = data.topics[j].topicFiles[f];
+                                    result_meeting_content += "<div class='agenda_file bold'><a href='" + topicItemFile.filePath + "' target = '_new'><img src='/assets/images/attc.png' class='img_with_text_l'> <div class='ib vfn' > " + topicItemFile.fileName + "</div></a><div class='ib edit_file'></div><div class='ib del_file'></div></div>";
+                                }
+                                result_meeting_content += "</div></div>";
+                                
+                            }
+                            else if (data.topics[j].topicHeader != null) {
+                                result_meeting_content += "<div class='ui-state-default topic bold agenda_header' a_id='" + topicItem.number + "'><div class='selected_agenda' data-id='" + topicItem.topicID + "'></div><div class='topic_text'>" + topicItem.topicHeader + "</div></div>";
+                            }
+                            else {
+                                result_meeting_content += "<div class='ui-state-default topic' a_id='" + topicItem.number + "'><div class='selected_agenda' data-id='" + topicItem.topicID + "'></div><div class='topic_text'>" + topicItem.topicText + "</div><div class='topic_fc'></div></div>";
+                            }
+                        }
+                        
+                    }
+                    result_meeting_content += "</div></div>";
+                    var result_meeting_menu = "<div class='meeting-menu'><div class='meeting_item bold' id='add_topic'><i class='fa fa-indent'></i> Madde Ekle</div><div class='meeting_item bold' id='add_header'><i class='fa fa-th-list'></i> Başlık Ekle</div><div class='meeting_item bold passivable passive' id='add_text'><i class='fas fa-text-height'></i> Metin Ekle</div><div class='meeting_item bold passivable passive' id='add_file'><i class='fas fa-file-alt'></i> Dosya Ekle</div><div class='meeting_item bold passivable passive' id='delete_topic'><i class='fas fa-eraser'></i> Sil</div></div>";
+                    $("#nav-tabContent").html(resultsTwo);
+                    $("#nav-tabContent").append(result_meeting_menu);
+                    $("#nav-tabContent").append(result_meeting_content);
+                    
+                    $("#sortable").sortable();
+                    $(".selected_agenda").attr("style", "display:none");
+                    $("#nav-tabContent").show();
+                }
+                else ShowAlert("Bilgiler alınamadı!");
+
+                var selected_obj = "";
+                $(".topic").unbind("click").on("click", function () {
+                    selected_obj = $(this);
+                    $(".selected_agenda").hide();
+                    $(selected_obj).children(".selected_agenda").attr("style", "display:block");
+
+                    $(".passivable").each(function () {
+                        $(".passivable").removeClass('passive');
+                    });
+                });
+
+                $("#add_topic").click(function () {
+                    $(".selected_agenda").attr("style", "display:none");
+                    $(".passivable").each(function () {
+                        $(".passivable").removeClass('passive');
+                    });
+                    // if ($(".topic").length == 0) {
+                    //     var html2 = "<div class='meeting-content ui-sortable'><div id='sortable'></div></div>";
+                    //     $("#details").append(html2);
+
+                    // }
+                    var html = `<div class='ui-state-default topic' a_id='0' style='display:block'><div class='selected_agenda'></div><div class='topic_text'></div><div class='topic_fc'></div></div>`;
+                    $("#sortable").append(html);
+
+                    $(".topic").unbind("click").on("click", function () {
+                        selected_obj = $(this);
+                        $(".selected_agenda").hide();
+                        $(selected_obj).children(".selected_agenda").attr("style", "display:block");
+
+                        $(".passivable").each(function () {
+                            $(".passivable").removeClass('passive');
+                        });
+                    });
+                    $(".topic:last").click();
+                });
+               
+
+                $("#add_header").click(function () {
+                    $("#add_text").removeClass("passive");
+                    $("#delete_topic").removeClass("passive");
+                    $("#add_file").addClass("passive");
+                    if (!$(this).hasClass("passive")) {
+                        var html = `<div class='ui-state-default topic ui-sortable-handle bold agenda_header' a_id='0'><div class='selected_agenda'></div><div class='topic_text'></div></div>`;
+                        $("#sortable").append(html);
+                        $(".topic").unbind("click").on("click", function () {
+                            selected_obj = $(this);
+                            $(".selected_agenda").hide();
+                            $(selected_obj).children(".selected_agenda").attr("style", "display:block");
+
+                        });
+                        $(".topic:last").click();
+                    }
+                });
+                $("#add_text").click(function () {
+                    if (!$(this).hasClass("passive")) {
+                        var tt = $(selected_obj).children(".topic_text").html();
+                        $("#TopicText").val(tt);
+                        $("#meetingTopicsModal").modal("show");
+                        $("#topicTextSubmit").unbind("click").click(function () {
+                            var tt_new = $("#TopicText").val();
+                            $('#meetingTopicsModal').modal('hide');
+                            $(selected_obj).children(".topic_text").html(tt_new);
+                        });
+                    }
+                });
+
+                
+
+                $("#add_file").click(function () {
+                    if (!$(this).hasClass("passive")) {
+                        $("#meetingFileModal").modal("show");
+                        $("#choose_file").unbind("click").click(function () { $("#hiddenFile").click(); });
+
+                        $("#meetingFileInsertId").unbind("click").click(function () {
+                            if ($("#FileName").val().trim() != "" && $('#hiddenFile')[0].files.length != 0) {
+
+                                $("#fn_hidden").val($("#FileName").val());
+                                var file = $('#hiddenFile')[0].files[0];
+
+                                var formdata = new FormData();
+                                formdata.append("fn", $("#FileName").val().trim());
+                                formdata.append("hiddenFile", file);
+                                MeetingFileSave(formdata, $(selected_obj));
+                                $("#meetingFileModal").modal("hide");
+                                $("#FileName").val("");
+                                $("#hiddenFile").val("");
+
+                            }
+                            else $("#FileName").css('background-color', 'rgb(233, 182, 181)');
+                        });
+                    }
+                });
+                $(document).on("click", ".edit_file", function () {
+                    var af = this;
+                    var vfn = $(af).siblings("a").children(".vfn").html();
+                    vfn = vfn.replace("'", "&#39;");
+
+                    $("#UpdateFileName").val(vfn);
+                    $("#meetingFileUpdateModal").modal("show");
+                    $("#choose_updateFile").unbind("click").click(function () { $("#hiddenFile").click(); });
+                    $("#meetingFileUpdateId").unbind("click").click(function () {
+                        if ($("#UpdateFileName").val().trim() != "" && $('#hiddenFile')[0].files.length != 0) {
+                            $("#fn_hidden").val($("#UpdateFileName").val());
+                            var file = $('#hiddenFile')[0].files[0];
+
+                            var formdata = new FormData();
+                            formdata.append("fn", $("#UpdateFileName").val().trim());
+                            formdata.append("hiddenFile", file);
+                            $(af).parent(".agenda_file").addClass("hidden");
+                            MeetingFileSave(formdata, selected_obj);
+                            $(af).parent(".agenda_file").addClass("hidden");
+                            $("#meetingFileUpdateModal").modal("hide");
+
+                        }
+                    });
+                });
+
+                $(document).on("click", ".del_file", function () {
+                    $delObj = $(this);
+                    showQuestionModal("Dosya Sil", "Bu dosyayı silmek istediğinize emin misiniz?", function () {
+                        $delObj.parents(".agenda_file").addClass("hidden");
+                    }, "Sil");
+                });
+           
+               
+                $("#delete_topic").click(function () {
+                    if (!$(this).hasClass("passive")) {
+                        $(selected_obj).remove();
+                        selected_obj = "";
+                        $(".passivable").addClass("passive");
+                    }
+                });
+
+                $("#meetingInfosId").click(function () {
+                    var id = $("#meetingId").val();
+                    GetMeetingDetail(id);
+                });
+                $("#meetingRemoveId").click(function () {
+                    var id = $("#meetingId").val();
+                    GetMeetingDelete(id);
+                });
+                $("#meetingReadyId").click(function () {
+                    var id = $("#meetingId").val();
+                    GetMeetingReady(id);
+                });
+                $("#meetingSaveId").click(function () {
+                    if (!$(this).hasClass("passive")) {
+                        var Id = $("#meetingId").val();
+                        var data = "";
+                        $(".topic").each(function (i, e) {
+                            data += (i + 1) + "-" + $(e).attr("a_id") + "<->";
+                            data += ($(e).hasClass("agenda_header")) ? "0<->" : "1<->";
+                            data += $(e).children(".topic_text").html() + "<->";
+                            $(e).children(".topic_fc").children(".agenda_file").each(function (j, elem) {
+                                data += ($(elem).hasClass("hidden")) ? "<->del<->" : "<->write<->";
+                                data += $(elem).children("a").attr("href") + "<->" + $(elem).children("a").children(".vfn").html();
+                            });
+                            data += "<-->";
+                        });
+                        $.ajax({
+                            url: '/Meetings/MeetingAllInfoSave/',
+                            type: 'POST',
+                            data: { Id: Id, data: data },
+                            success: function (result) {
+                                if (result.success) {
+                                    GetMeetingsPaging(result.data);
+                                }
+                                else alert("Hata oluştu");
+                            }
+                        });
+                    }
+                });
+
+                $("#memberListId").click(function () {
+                    ClearMember();
+                    var id = $("#meetingId").val();
+                    GetAllUsersDetail(id,null);
+                   
+                    
+                });
+                $(document).unbind("click").on("click", ".select_user", function () {
+                    $(this).parent(".listed_user").attr("selected", "selected");
+                    $("<div class='listed_mal' u_name='" + $(this).parent(".listed_user").attr("u_name") + "'><div class='mal_uName'>" + $(this).siblings(".u_name_selector").html() + "</div><div class='remove_mal'></div>").appendTo("#access_list");
+                    $(this).hide();
+                });
+                $(document).on("click", ".remove_mal", function () {
+                    var obj = $(this).parent(".listed_mal");
+                    $(".listed_user[u_name='" + $(obj).attr("u_name") + "']").removeAttr("selected").children(".select_user").show();
+                    $(obj).remove();
+                });
+                $("#search_uName").keyup(function () {
+                    var pfilter = $("#search_uName").val();
+                    var id = $("#meetingId").val();
+                    var s = $(this).val();
+                    if (timera != undefined) clearTimeout(timera);
+                    timera = setTimeout(function () {
+                        GetAllUsersDetail(id, pfilter);
+                    }, 500);
+                });
+                $(document).on("click", ".reporter_selector", function () {
+                    $(".reporter_selector").removeClass("selected_reporter");
+                    $(this).addClass("selected_reporter");
+                    $("#reporter_name").attr("u_name", $(this).parent(".listed_user").attr("u_name")).html($(this).siblings(".u_name_selector").html());
+                });
+                $(document).on("click", "#make_access", function () {
+                    $('#mal_container .listed_user').each(function () {
+                        if (!$(this).attr('selected')) {
+                            var userName = $(this).attr('u_name');
+                            var userDisplayName = $(this).find('.u_name_selector').text();
+                            if ($(this).parent(".listed_mal").attr("u_name") != userName) {
+                                var newUserDiv = $('<div class="listed_mal" u_name="' + userName + '">')
+                                    .append('<div class="mal_uName">' + userDisplayName + '</div>')
+                                    .append('<div class="remove_mal"></div>');
+                                $('#access_list').append(newUserDiv);
+                            }
+                        }
+                        $(this).attr("selected", "selected").children(".select_user").hide();
+                    });
+                });
+
+                $("#meetingMemberInsertId").unbind("click").on("click", function () {
+                    var Id = $("#meetingId").val();
+                    var data = "";
+                    var uName = $("#reporter_name").attr("u_name");
+                    if (uName) {
+                        data += uName + "<-->";
+                        data += "R<-->";
+                    } else {
+                        data += "<-->";
+                    }
+                    $(".listed_mal").each(function () {
+                        data += $(this).attr("u_name") + "<-->";
+                    });
+                    $.ajax({
+                        url: '/Meetings/MeetingMemberInsert/',
+                        type: 'POST',
+                        data: { Id: Id, data: data },
+                        success: function (result) {
+                            if (result.success) {
+                                $("#meetingMemberModal").modal("hide");
+                                GetMeetingsPaging(Id);
+                            }
+                            else alert("Hata oluştu");
+                        }
+                    });
+                });
+                
+            });
+        }
+
+       
+        function GetMeetingDetail(id) {
+            if (id > 0) {
+                CallAjax("/Meetings/GetMeetingDetail", `id=${id}`, ".preloader", function (response) {
+                    if (response.success) {
+                        var data = response.data;
+                        $("#number").val(data.number);
+                        $("#location").val(data.location);
+                        $("#Time").val(moment(data.time).format("DD.MM.YYYY HH:mm"));
+                        $("#meetingUpdateModal").modal("show");
+                    }
+                    else ShowAlert("Bilgiler alınamadı!");
+                });
+            }
+            else $("#meetingUpdateModal").modal("show");
+
+            $("#meetingInfoUpdateId").unbind("click").click(function () {
+                MeetingUpdate(id);
+            });
+        }
+        function GetMeetingDelete(id) {
+            if (id > 0) {
+                showQuestionModal("Toplantıyı Silme İşlemi", "Bu toplantıyı silmek istediğinize emin misiniz? Bu işlem geri alınamaz.", function () {
+                CallAjax("/Meetings/MeetingDelete", `id=${id}`, ".preloader", function (response) {
+                    if (response.success) {
+                            location.reload();
+                    }
+                    else ShowAlert("Bilgiler alınamadı!");
+                    });
+                });
+            }
+        }
+        function GetMeetingReady(id) {
+            if (id > 0) {
+                CallAjax("/Meetings/MeetingReady", `id=${id}`, ".preloader", function (response) {
+                        if (response.success) {
+                        GetMeetingsPaging(response.data);
+                        }
+                    else ShowAlert("Teknik bir hata oluştu.");
+                    });
+            }
+        }
+        function GetAllUsersDetail(id, searchText) {
+            ClearMember();
+            if (id > 0) {
+                CallAjax("/Meetings/GetAllUsersDetail", `id=${id}&searchText=${searchText}`, ".preloader", function (response) {
+                    if (response.success) {
+                        var data = response.data;
+                        var html = "";
+                        var html_access_list = "";
+                        if (data.meetingMembers !=null) {
+                            for (var i = 0; i < data.meetingMembers.length; i++) {
+                                var item = data.meetingMembers[i];
+                                html_access_list += `<div class="listed_mal" u_name = "${item.encryptedUserId}"><div class="mal_uName"> ${item.unvan} ${item.firstName} ${item.lastName} </div><div class="remove_mal"></div></div>`;
+                            }
+                        }
+                        $("#access_list").append(html_access_list);
+                        $("#memberMeetingName").text(data.meetingName);
+                        $("#memberRaportor").text(data.meetingRaportor);
+                        $("#reporter_name").text(data.meetingRaportor);
+                        if (data.users !=null) {
+                            for (var i = 0; i < data.users.length; i++) {
+                                var item = data.users[i];
+                                var control = data.users[i].control;
+                                if (control) { html += `<div class="listed_user" u_name = "${item.encryptedUserId}" selected="selected"><div class="reporter_selector ib bold">R</div><div class="u_name_selector ib"> ${item.unvan} ${item.firstName} ${item.lastName}</div><div class="select_user ib" style="display:none;"> </div></div>`; }
+                               else html += `<div class="listed_user" u_name = "${item.encryptedUserId}"><div class="reporter_selector ib bold">R</div><div class="u_name_selector ib"> ${item.unvan} ${item.firstName} ${item.lastName}</div><div class="select_user ib"> </div></div>`;
+                            }
+                        }
+                        $("#mal_container").append(html);
+                        $("#meetingMemberModal").modal("show");
+                    }
+                    else ShowAlert("Bilgiler alınamadı!");
+                });
+            }
+            else $("#meetingMemberModal").modal("show");
+        }
+        function MeetingUpdate(id) {
+            var formdata = new FormData();
+            formdata.append("MeetingID", id);
+            formdata.append("Number", $("#number").val());
+            formdata.append("Location", $("#location").val());
+            formdata.append("Time", $("#Time").val());
+            $.ajax({
+                type: "POST",
+                url: '/Meetings/MeetingInfoUpdatePost',
+                data: formdata,
+                success: function (rdata) {
+                    if (rdata.success) {
+                        $("#meetingUpdateModal").modal("hide");
+                        GetMeetingsPaging(rdata.data);
+                    }
+                    else ShowAlert('Kaydedilemedi. Sorunun devamı halinde teknik destek alınız.');
+                    $(".preloader").hide();
+                },
+                processData: false,
+                contentType: false,
+                error: function () {
+                    ShowAlert('Teknik bir hata oluştu.');
+                    $(".preloader").hide();
+                }
+            });
+        }
+        function MeetingFileSave(formdata, selected_obj) {
+            $.ajax({
+                type: "POST",
+                url: '/Meetings/MeetingTempFileSavePost',
+                data: formdata,
+                success: function (rdata) {
+                    if (rdata.success) {
+                        $(selected_obj).children(".topic_fc").append("<div class='agenda_file bold'><a href='" + "/TempFiles/" + rdata.data + "' target='_new'><img src='/assets/images/attc.png' class='img_with_text_l'><div class='ib vfn'>" + rdata.message + "</div></a><div class='ib edit_file'></div><div class='ib del_file'></div></div>");
+                    }
+                    else ShowAlert(rdata.message);
+                },
+                processData: false,
+                contentType: false,
+                error: function () {
+                    ShowAlert('Teknik bir hata oluştu.');
+                    $(".preloader").hide();
+                }
+            });
+        }
+
+        function MeetingAllSave() {
+            $.ajax({
+                type: "POST",
+                url: '/Meetings/MeetingAllSave',
+                data: formdata,
+                success: function (rdata) {
+                    if (rdata.success) {
+                       
+                    }
+                    else ShowAlert(rdata.message);
+                },
+                processData: false,
+                contentType: false,
+                error: function () {
+                    ShowAlert('Teknik bir hata oluştu.');
+                    $(".preloader").hide();
+                }
+            });
+        }
+
+        $(function () {
+            $("body").on("click", "#meetingInsertId", function () {
+                $("#MeetingId").val(0);
+                Clear();
+                GetMeetingDetail(0);
+            });
+        });
+        function Clear() {
+            $("#number").val("");
+            $("#location").val("");
+            $("#Time").val("");
+        }
+        function ClearMember() {
+            $("#access_list .listed_mal").remove();
+            $("#mal_container .listed_user").remove();
+            $("#search_uName").val("");
+            // $("#mal_container .listed_user").removeAttr("selected").children(".select_user").show();
+        }
+    </script>
+}

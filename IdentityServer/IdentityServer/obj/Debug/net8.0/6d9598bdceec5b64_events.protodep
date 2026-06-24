@@ -1,0 +1,10 @@
+obj/Debug/net8.0/HyperledgerProtos/peer/Events.cs \
+obj/Debug/net8.0/HyperledgerProtos/peer/EventsGrpc.cs: /Users/asimsinanyuksel/.nuget/packages/grpc.tools/2.68.1/build/native/include/google/protobuf/timestamp.proto\
+ HyperledgerProtos/common/common.proto\
+ HyperledgerProtos/ledger/rwset/rwset.proto\
+ HyperledgerProtos/peer/chaincode_event.proto\
+ HyperledgerProtos/msp/msp_principal.proto\
+ HyperledgerProtos/common/policies.proto\
+ HyperledgerProtos/peer/proposal_response.proto\
+ HyperledgerProtos/peer/transaction.proto\
+ HyperledgerProtos/peer/events.proto

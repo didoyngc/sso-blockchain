@@ -1,0 +1,4 @@
+obj/Debug/net8.0/HyperledgerProtos/peer/Collection.cs: HyperledgerProtos/msp/msp_principal.proto\
+ HyperledgerProtos/common/policies.proto\
+ HyperledgerProtos/peer/policy.proto\
+ HyperledgerProtos/peer/collection.proto

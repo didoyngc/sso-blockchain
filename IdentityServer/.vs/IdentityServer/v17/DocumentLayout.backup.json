@@ -1,0 +1,166 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Serkan\\source\\repos\\IdentityServer\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{631784CC-FEA2-4AF8-B41A-F51C76B68B38}|IdentityServer\\IdentityServer.csproj|c:\\users\\serkan\\source\\repos\\identityserver\\identityserver\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{631784CC-FEA2-4AF8-B41A-F51C76B68B38}|IdentityServer\\IdentityServer.csproj|solutionrelative:identityserver\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{631784CC-FEA2-4AF8-B41A-F51C76B68B38}|IdentityServer\\IdentityServer.csproj|c:\\users\\serkan\\source\\repos\\identityserver\\identityserver\\pages\\securityheadersattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{631784CC-FEA2-4AF8-B41A-F51C76B68B38}|IdentityServer\\IdentityServer.csproj|solutionrelative:identityserver\\pages\\securityheadersattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{631784CC-FEA2-4AF8-B41A-F51C76B68B38}|IdentityServer\\IdentityServer.csproj|c:\\users\\serkan\\source\\repos\\identityserver\\identityserver\\pages\\telemetry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{631784CC-FEA2-4AF8-B41A-F51C76B68B38}|IdentityServer\\IdentityServer.csproj|solutionrelative:identityserver\\pages\\telemetry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{631784CC-FEA2-4AF8-B41A-F51C76B68B38}|IdentityServer\\IdentityServer.csproj|c:\\users\\serkan\\source\\repos\\identityserver\\identityserver\\pages\\testusers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{631784CC-FEA2-4AF8-B41A-F51C76B68B38}|IdentityServer\\IdentityServer.csproj|solutionrelative:identityserver\\pages\\testusers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{631784CC-FEA2-4AF8-B41A-F51C76B68B38}|IdentityServer\\IdentityServer.csproj|c:\\users\\serkan\\source\\repos\\identityserver\\identityserver\\pages\\account\\login\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{631784CC-FEA2-4AF8-B41A-F51C76B68B38}|IdentityServer\\IdentityServer.csproj|solutionrelative:identityserver\\pages\\account\\login\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{631784CC-FEA2-4AF8-B41A-F51C76B68B38}|IdentityServer\\IdentityServer.csproj|c:\\users\\serkan\\source\\repos\\identityserver\\identityserver\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{631784CC-FEA2-4AF8-B41A-F51C76B68B38}|IdentityServer\\IdentityServer.csproj|solutionrelative:identityserver\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{631784CC-FEA2-4AF8-B41A-F51C76B68B38}|IdentityServer\\IdentityServer.csproj|c:\\users\\serkan\\source\\repos\\identityserver\\identityserver\\config.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{631784CC-FEA2-4AF8-B41A-F51C76B68B38}|IdentityServer\\IdentityServer.csproj|solutionrelative:identityserver\\config.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{631784CC-FEA2-4AF8-B41A-F51C76B68B38}|IdentityServer\\IdentityServer.csproj|c:\\users\\serkan\\source\\repos\\identityserver\\identityserver\\testusers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{631784CC-FEA2-4AF8-B41A-F51C76B68B38}|IdentityServer\\IdentityServer.csproj|solutionrelative:identityserver\\testusers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{631784CC-FEA2-4AF8-B41A-F51C76B68B38}|IdentityServer\\IdentityServer.csproj|c:\\users\\serkan\\source\\repos\\identityserver\\identityserver\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{631784CC-FEA2-4AF8-B41A-F51C76B68B38}|IdentityServer\\IdentityServer.csproj|solutionrelative:identityserver\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Config.cs",
+              "DocumentMoniker": "C:\\Users\\Serkan\\source\\repos\\IdentityServer\\IdentityServer\\Config.cs",
+              "RelativeDocumentMoniker": "IdentityServer\\Config.cs",
+              "ToolTip": "C:\\Users\\Serkan\\source\\repos\\IdentityServer\\IdentityServer\\Config.cs",
+              "RelativeToolTip": "IdentityServer\\Config.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAAAgwDkAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-14T08:32:11.607Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Serkan\\source\\repos\\IdentityServer\\IdentityServer\\Pages\\Index.cshtml",
+              "RelativeDocumentMoniker": "IdentityServer\\Pages\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Serkan\\source\\repos\\IdentityServer\\IdentityServer\\Pages\\Index.cshtml",
+              "RelativeToolTip": "IdentityServer\\Pages\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAABZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-11-21T16:50:57.954Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SecurityHeadersAttribute.cs",
+              "DocumentMoniker": "C:\\Users\\Serkan\\source\\repos\\IdentityServer\\IdentityServer\\Pages\\SecurityHeadersAttribute.cs",
+              "RelativeDocumentMoniker": "IdentityServer\\Pages\\SecurityHeadersAttribute.cs",
+              "ToolTip": "C:\\Users\\Serkan\\source\\repos\\IdentityServer\\IdentityServer\\Pages\\SecurityHeadersAttribute.cs",
+              "RelativeToolTip": "IdentityServer\\Pages\\SecurityHeadersAttribute.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-21T16:50:52.826Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Telemetry.cs",
+              "DocumentMoniker": "C:\\Users\\Serkan\\source\\repos\\IdentityServer\\IdentityServer\\Pages\\Telemetry.cs",
+              "RelativeDocumentMoniker": "IdentityServer\\Pages\\Telemetry.cs",
+              "ToolTip": "C:\\Users\\Serkan\\source\\repos\\IdentityServer\\IdentityServer\\Pages\\Telemetry.cs",
+              "RelativeToolTip": "IdentityServer\\Pages\\Telemetry.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-21T16:50:49.546Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "TestUsers.cs",
+              "DocumentMoniker": "C:\\Users\\Serkan\\source\\repos\\IdentityServer\\IdentityServer\\Pages\\TestUsers.cs",
+              "RelativeDocumentMoniker": "IdentityServer\\Pages\\TestUsers.cs",
+              "ToolTip": "C:\\Users\\Serkan\\source\\repos\\IdentityServer\\IdentityServer\\Pages\\TestUsers.cs",
+              "RelativeToolTip": "IdentityServer\\Pages\\TestUsers.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-21T16:50:45.499Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Serkan\\source\\repos\\IdentityServer\\IdentityServer\\Pages\\Account\\Login\\Index.cshtml",
+              "RelativeDocumentMoniker": "IdentityServer\\Pages\\Account\\Login\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Serkan\\source\\repos\\IdentityServer\\IdentityServer\\Pages\\Account\\Login\\Index.cshtml",
+              "RelativeToolTip": "IdentityServer\\Pages\\Account\\Login\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-11-21T16:50:08.853Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Serkan\\source\\repos\\IdentityServer\\IdentityServer\\appsettings.json",
+              "RelativeDocumentMoniker": "IdentityServer\\appsettings.json",
+              "ToolTip": "C:\\Users\\Serkan\\source\\repos\\IdentityServer\\IdentityServer\\appsettings.json",
+              "RelativeToolTip": "IdentityServer\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2024-10-14T12:54:44.543Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "TestUsers.cs",
+              "DocumentMoniker": "C:\\Users\\Serkan\\source\\repos\\IdentityServer\\IdentityServer\\TestUsers.cs",
+              "RelativeDocumentMoniker": "IdentityServer\\TestUsers.cs",
+              "ToolTip": "C:\\Users\\Serkan\\source\\repos\\IdentityServer\\IdentityServer\\TestUsers.cs",
+              "RelativeToolTip": "IdentityServer\\TestUsers.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAIBJwDsAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-14T09:04:45.483Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Serkan\\source\\repos\\IdentityServer\\IdentityServer\\Program.cs",
+              "RelativeDocumentMoniker": "IdentityServer\\Program.cs",
+              "ToolTip": "C:\\Users\\Serkan\\source\\repos\\IdentityServer\\IdentityServer\\Program.cs",
+              "RelativeToolTip": "IdentityServer\\Program.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAgwCYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-13T14:01:48.716Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

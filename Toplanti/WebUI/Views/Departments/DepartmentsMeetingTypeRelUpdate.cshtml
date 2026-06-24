@@ -1,0 +1,23 @@
+﻿@model DepartmentMeetingTypeRel
+<div class="row">
+    <div class="col-12">
+        <input type="hidden" value="@ViewBag.DMTRelID" name="DMTRelID" />
+        <div class="form-group">
+            <label for="recipient-name" class="control-label">Toplantı Türü</label>
+            <input class="form-control" type="text" value="@Model.MeetingTypeName" name="MeetingTypeId" readonly />
+        </div>
+
+        <div class="form-group">
+            <label for="recipient-name" class="control-label">Durumu</label>
+            <select class="form-control" name="Status" id="Status">
+                <option value="True">Aktif</option>
+                <option value="False">Pasif</option>
+            </select>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+                    $("#Status option[value=@Model?.Status]").prop('selected', true);
+             });
+</script>

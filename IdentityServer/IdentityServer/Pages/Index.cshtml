@@ -1,0 +1,124 @@
+@page
+@model duende.deneme.ui.Pages.Home.Index
+@using Duende.IdentityServer.Extensions
+@{
+    Layout = null;
+#nullable enable
+    string? name = null;
+    if (!true.Equals(ViewData["signed-out"]))
+    {
+        name = HttpContext.User?.GetDisplayName();
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="BİDB Didem YANGEÇ">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon.png">
+    <title>@ViewData["Title"]</title>
+    <link href="/assets/css/morris.css" rel="stylesheet">
+    <link href="/assets/css/jquery.toast.css" rel="stylesheet">
+    <link href="/eliteadmin/style.min.css" rel="stylesheet">
+    <link href="/eliteadmin/custom.css" rel="stylesheet">
+    <link href="/assets/css/oturumSecimi.css" rel="stylesheet">
+</head>
+
+
+
+<body class="skin-megna fixed-layout">
+    <div class="preloader">
+        <div class="loader">
+            <div class="loader__figure"></div>
+            <p class="loader__label"></p>
+        </div>
+    </div>
+
+    <div id="main-wrapper">
+        <header class="topbar">
+            <nav class="navbar top-navbar navbar-expand-md navbar-dark">
+                <div class="navbar-header">
+                    <a class="navbar-brand" href="/">
+                        
+                        <span class="font-bold" style="color: #ebe4cf;">DUENDE IdentityServer </span>
+                    </a>
+                </div>
+
+                <div class="navbar-collapse">
+                    <ul class="navbar-nav mr-auto"></ul>
+                    @if (!string.IsNullOrWhiteSpace(name))
+                    {
+                        <ul class="navbar-nav my-lg-0">
+                            <!-- User Profile -->
+                            <li class="nav-item dropdown u-pro">
+                                <a class="nav-link dropdown-toggle waves-effect waves-dark profile-pic" href="" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="hidden-md-down mr-1"><span class="mr-2 ml-2">@name</span><i class="fa fa-angle-down"></i></span> </a>
+                                <div class="dropdown-menu dropdown-menu-right animated flipInY">
+                                    <a class="dropdown-item" asp-page="/Account/Logout/Index"><i class="fa fa-power-off"></i>Çıkış Yap</a>
+
+                                </div>
+                            </li>
+                        </ul>
+                    }
+                </div>
+            </nav>
+        </header>
+
+
+        <div class="page-wrapper mx-5">
+            <div class="container-fluid">
+                <div style="text-align: center; margin-top: 20px; margin-bottom: 50px;">
+                  
+                    <h2>İlerlemek için bir modül seçiniz!</h2>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card" style="height:150px;" data-id="">
+                            <div class="card-header" style="background-color:cornflowerblue;display: flex; justify-content: center;">
+                                <img src="/assets/images/meeting.jpg" style="width:50px;height:50px;margin-right:10px;"><a href="https://localhost:5001"><span class="m-b-0 text-white" style="font-size:20px;">Toplantı Yönetim Sistemi</span></a>
+                            </div>
+                            <div class="card-body">
+                            </div>
+                            <div class="card-footer" style="text-align: center;background-color: #2a4072;">
+                                <a href="http://localhost:5001" style="text-decoration: underline;color: #fff;font-size: 16px;">
+                                    Giriş yapmak için tıklayınız!
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card" style="height:150px;" data-id="">
+                            <div class="card-header" style="background-color:#a32f6d;display: flex; justify-content: center;">
+                                <img src="/assets/images/sks.jpg" style="width:50px;height:50px;margin-right:10px;"><a href="https://localhost:7204"><span class="m-b-0 text-white" style="font-size:20px;">SKSPortal Sistemi</span></a>
+                            </div>
+                            <div class="card-body">
+                            </div>
+                            <div class="card-footer" style="text-align: center;background-color: #4f3443;">
+                                <a href="http://localhost:7204" style="text-decoration: underline;color: #fff;font-size: 16px;">
+                                    Giriş yapmak için tıklayınız!
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/assets/js/jquery-3.2.1.min.js"></script>
+    <script src="/assets/js/popper.min.js"></script>
+    <script src="/assets/js/bootstrap.min.js"></script>
+    <script src="/eliteadmin/perfect-scrollbar.jquery.min.js"></script>
+    <script src="/eliteadmin/custom.js"></script>
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/libs/select2/js/select2.min.js"></script>
+
+</body>
+</html>
+
+
+
+

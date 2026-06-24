@@ -1,0 +1,5 @@
+obj/Debug/net10.0/HyperledgerProtos/peer/Snapshot.cs \
+obj/Debug/net10.0/HyperledgerProtos/peer/SnapshotGrpc.cs: /Users/asimsinanyuksel/.nuget/packages/grpc.tools/2.68.1/build/native/include/google/protobuf/empty.proto\
+ /Users/asimsinanyuksel/.nuget/packages/grpc.tools/2.68.1/build/native/include/google/protobuf/timestamp.proto\
+ HyperledgerProtos/common/common.proto\
+ HyperledgerProtos/peer/snapshot.proto

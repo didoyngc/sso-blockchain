@@ -1,0 +1,43 @@
+name: Fabric Multi-Org Network
+version: "2.0.0"
+
+caliper:
+  blockchain: fabric
+
+clients:
+  type: local
+  number: 10
+
+channels:
+  - channelName: mychannel
+    contracts:
+    - id: sso_smartcontract
+
+organizations:
+  - mspid: Org1MSP
+    peers:
+      - peer0.org1.example.com
+    identities:
+      certificates:
+      - name: 'User1'
+        clientPrivateKey:
+          path: '../../fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp/keystore/e04eac06197d73f883ec870d527075b7ee6eb301d24a7da6da1bce06d1701cc9_sk'
+        clientSignedCert:
+          path: '../../fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp/signcerts/cert.pem'
+    connectionProfile:
+      path: '../../fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/connection-org1.yaml'
+      discover: true
+
+  - mspid: Org2MSP
+    peers:
+      - peer0.org2.example.com
+    identities:
+      certificates:
+      - name: 'User1'
+        clientPrivateKey:
+          path: '../../fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/User1@org2.example.com/msp/keystore/8ab3715ad4488568221de7d97362a4199ddc7fe6981ffe959f6e20d999fe4b9a_sk'
+        clientSignedCert:
+          path: '../../fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/User1@org2.example.com/msp/signcerts/cert.pem'
+    connectionProfile:
+      path: '../../fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/connection-org2.yaml'
+      discover: true

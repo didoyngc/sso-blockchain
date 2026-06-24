@@ -1,0 +1,235 @@
+﻿@using Business.Constants
+@using Core.Extensions
+@* @model AllMeetingInfo *@
+@{
+    Layout = null;
+    var _session = new Session();
+    int numHeader = 1;
+}
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <link rel="stylesheet" href="/MemberBootstrap/memberMeetings.css">
+
+    <link href="/assets/libs/css/morris.css" rel="stylesheet">
+    <link href="/assets/libs/css/jquery.toast.css" rel="stylesheet">
+    <link href="/assets/libs/icheck/skins/square/_all.css" rel="stylesheet" />
+    <link href="/assets/libs/select2/css/select2.min.css" rel="stylesheet" />
+
+    <link href="/eliteadmin/dataTables/css/dataTables.bootstrap4.css" rel="stylesheet" />
+    <link href="/eliteadmin/dataTables/css/responsive.dataTables.min.css" rel="stylesheet" />
+    <link href="/assets/libs/bootstrap-datepicker/bootstrap-datepicker.min.css" rel="stylesheet" />
+    <link href="/assets/libs/bootstrap-datepicker/bootstrap-material-datetimepicker.css" rel="stylesheet" />
+    <link href="/assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="/assets/css/meeting.css" rel="stylesheet" />
+    <link href="/assets/css/chat-app-page.css" rel="stylesheet" />
+
+    <link href="/eliteadmin/dist/css/style.min.css" rel="stylesheet">
+    <link href="/eliteadmin/dist/css/custom.css" rel="stylesheet">
+    <link href="/eliteadmin/dist/css/pages/timeline-vertical-horizontal.css" rel="stylesheet">
+    <script src="/assets/libs/js/jquery-3.6.4.min.js"></script>
+    <script src="/assets/libs/js/popper.min.js"></script>
+    <script src="/assets/libs/js/bootstrap.min.js"></script>
+    <script src="/eliteadmin/dist/js/perfect-scrollbar.jquery.min.js"></script>
+    <script src="/eliteadmin/dist/js/waves.js"></script>
+    <script src="/eliteadmin/dist/js/sidebarmenu.js"></script>
+    <script src="/eliteadmin/dist/js/custom.js"></script>
+    <script src="/assets/libs/js/raphael-min.js"></script>
+    <script src="/assets/libs/js/morris.min.js"></script>
+    <script src="/assets/libs/js/jquery.sparkline.min.js"></script>
+    <script src="/assets/libs/js/jquery.toast.js"></script>
+    <script src="/assets/libs/icheck/icheck.min.js"></script>
+    <script src="/assets/libs/icheck/icheck.init.js"></script>
+    <script src="/Asset/scripts/main.js"></script>
+    <script src="/assets/libs/select2/js/select2.min.js"></script>
+
+    <script src="/eliteadmin/dataTables/js/jquery.dataTables.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/dataTables.responsive.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/dataTables.buttons.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/buttons.flash.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/jszip.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/pdfmake.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/vfs_fonts.js"></script>
+    <script src="/eliteadmin/dataTables/js/buttons.html5.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/buttons.print.min.js"></script>
+    <script src="/eliteadmin/jqueryValidation/jquery.validate.min.js"></script>
+    <script src="/eliteadmin/jqueryValidation/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="/assets/libs/js/moment.js"></script>
+    <script src="/assets/libs/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+    <script src="/assets/libs/bootstrap-datepicker/bootstrap-material-datetimepicker.js"></script>
+    <script src="/assets/js/jquery.tablednd.js"></script>
+    <script src="/assets/js/jquery-ui.js"></script>
+    <script src="/assets/js/chat.js"></script>
+
+
+    <title>Toplantılar - Toplantı Yönetim Sistemi</title>
+
+</head>
+<body>
+    @*  <div id='blocker'> </div> *@
+    <div id="mainDiv" class="backgroundCls" style='background-color:#fff'>
+        <div id='header'>
+            <div id='header_content' class="backgroundCls">
+                <div id='header_user'>
+                    <div id="header_user">
+                        <span class="user_name">@_session.User.FirstName</span>
+                        <span class="user_name">@_session.User.LastName</span>
+                        <i class="fas fa-angle-down"></i>
+                        <div class="dropdown_menu"><a href="#">Çıkış</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" value="@ViewBag.Id" id="meetingId" />
+        <div id='content'>
+            
+            
+          @*   <div class='meeting-content ui-sortable'>
+                 @if (Model.topics.Count > 0) {
+                    
+                    for (var j = 0; j < Model.topics.Count; j++)
+                    {
+
+                var topicItem = Model.topics[j];
+                if (Model.topics[j].topicFiles.Count > 0)
+                        {
+                var text = "";
+                if (topicItem.TopicText != null) {
+                                text = topicItem.TopicText;
+                }
+                <div class='m_topic_text' a_id=@topicItem.Number>
+                    <div id='topic_text_number'>@numHeader</div><div class='topic_exp'>@text</div><div class='topic_file'>
+                        @for (var f = 0; f < Model.topics[j].topicFiles.Count; f++) {
+                             var topicItemFile = @Model.topics[j].topicFiles[f];
+                        <div class='agenda_file bold'><a href="@topicItemFile.FilePath" target='_new'><img src='/assets/images/attc.png' class='img_with_text_l'> <div class='ib vfn'> " @topicItemFile.FileName"</div></a></div>
+                        }
+                        numHeader++;
+                    </div><div class='topic_vote_height' style='display: inline-block;'></div><div class='topic_vote'><div class='accept_button accept vote_button' data-id=" @topicItem.TopicID ">Kabul Ediyorum</div><div class='deny_button deny vote_button' data-id=''>Kabul Etmiyorum</div></div>
+                </div>
+                }
+                else if (Model.topics[j].TopicHeader != null) {
+                numHeader=1;
+                <div class='ui-state-default topic bold agenda_header' a_id=@topicItem.Number ><div class='topic_exp'>@topicItem.TopicHeader</div></div>
+                }
+                else {
+               <div class='m_topic_text' a_id=@topicItem.Number><div id='topic_text_number'>@numHeader</div><div class='topic_exp'>@topicItem.TopicText</div><div class='topic_file'></div><div class='topic_vote_height' style='display: inline-block;'></div><div class='topic_vote'><div class='accept_button accept vote_button' data-id=" @topicItem.TopicID ">Kabul Ediyorum</div><div class='deny_button deny vote_button' data-id="@topicItem.TopicID">Kabul Etmiyorum</div></div></div>
+                }
+
+                }
+
+                }  *@
+            </div>
+
+        </div>
+        <div id='footer'>
+            <div id='footer_content' class="backgroundCls">
+                <span style="margin-left:10px;">© 2024 • MSKÜ Bilgi İşlem Daire Başkanlığı </span>
+            </div>
+        </div>
+    
+
+    <script>
+        $(document).ready(function () {
+            MemberMeetingsInfoFuntion($("#meetingId").val())
+        });
+        function MemberMeetingsInfoFuntion(id) {
+            CallAjax("/Votes/MemberMeetingsInfo", `id=${id}`, ".preloader", function (response) {
+                if (response.success) {
+                    var data = response.data;
+                    var resultsTwo = "";
+                    resultsTwo += "<div id='countId'><a href='/MeetingUser/MemberMeetings'><div class='text-center text-white p-1 box mb-2 font-medium' style='background: #7c0f32;'><span class='hidden-folded'> Ana Sayfa</span></div></a></div><div id='gundemId'><p id='t_gundemId'> Gündem </p></div>";
+                    resultsTwo += "<div class='meeting-content ui-sortable'>";
+                    if (data.topics.length > 0) {
+                        var numHeader = 0;
+                        for (var j = 0; j < data.topics.length; j++) {
+
+                            var topicItem = data.topics[j];
+
+                            if (data.topics[j].topicFiles.length > 0) {
+                                var text = "";
+                                if (topicItem.topicText != null) {
+                                    text = topicItem.topicText;
+                                }
+                                resultsTwo += "<div class='m_topic_text' a_id='" + topicItem.number + "'><div id='topic_text_number'>" + numHeader + "</div><div class='topic_exp'>" + text + "</div><div class='topic_file'>";
+                                for (var f = 0; f < data.topics[j].topicFiles.length; f++) {
+                                    var topicItemFile = data.topics[j].topicFiles[f];
+                                    resultsTwo += "<div class='agenda_file bold'><a href='" + topicItemFile.filePath + "' target = '_new'><img src='/assets/images/attc.png' class='img_with_text_l'> <div class='ib vfn' > " + topicItemFile.fileName + "</div></a></div>";
+                                   
+                                }
+                                resultsTwo += "</div><div class='topic_vote_height' style='display: inline-block;'></div><div class='topic_vote'><div class='accept_button accept vote_button' data-id='" + topicItem.topicID + "'>Kabul Ediyorum</div><div class='deny_button deny vote_button' data-id='" + topicItem.topicID + "'>Kabul Etmiyorum</div> <div class='retract_button retract vote_button' data-id='" + topicItem.topicID + "'>Geri Çek</div></div></div>";
+                            }
+                            
+                            else if (data.topics[j].topicHeader != null) {
+                                numHeader = 0;
+                                resultsTwo += "<div class='ui-state-default topic bold agenda_header' a_id='" + topicItem.number + "' style='color:white;background-color: #ad3f62;border:1px solid #ad3f62;'><div class='topic_exp'>" + topicItem.topicHeader + "</div></div>";
+                            }
+                            else {
+                                resultsTwo += "<div class='m_topic_text' a_id='" + topicItem.number + "'><div id='topic_text_number'>" + numHeader + "</div><div class='topic_exp'>" + topicItem.topicText + "</div><div class='topic_file'></div><div class='topic_vote_height' style='display: inline-block;'></div><div class='topic_vote' data-id='" + topicItem.topicID + "'><div class='accept_button accept vote_button' data-id='" + topicItem.topicID + "'>Kabul Ediyorum</div><div class='deny_button deny vote_button' data-id='" + topicItem.topicID + "'>Kabul Etmiyorum</div></div></div>";
+                            }
+                            numHeader++;
+                        }
+                    }
+                    resultsTwo += "</div></div>";
+                    $("#content").html(resultsTwo);
+
+                    var memberVotes = response.data.memberVotes;
+                    memberVotes.forEach(function (vote) {
+                        var topicId = vote.topicId;
+                        var voteValue = "";
+                        if (vote.vote == 1) {
+                            voteValue = "accept"
+                        }
+                        else voteValue = "deny";
+                        var topicVoteDivs = document.querySelectorAll('.topic_vote .vote_button[data-id="' + topicId + '"]');
+                        topicVoteDivs.forEach(function (button) {
+                            var parentDiv = button.parentElement;
+                            if (parentDiv) {
+                                parentDiv.innerHTML = `
+                                <div class='retract_button retract vote_button' data-id='${topicId}' style='display: ${voteValue === "accept" || voteValue === "deny" ? "inline-block;" : "none;"}'>Geri Çek</div>
+                            `;
+                                
+                            }
+                        });
+                    });
+                }
+                else ShowAlert("Bilgiler alınamadı!");
+
+                $(".accept").click(function () {
+                    var meetingId = $("#meetingId").val();
+                    var id = $(this).attr("data-id");
+                    var oy = 1;
+                    CallAjax("/Votes/MemberVotePost", `id=${id}&oy=${oy}`, ".preloader", function (response) {
+                        if (response.success) {
+                            MemberMeetingsInfoFuntion(meetingId);
+                        }
+                        else ShowAlert("Bilgiler alınamadı!");
+                    });
+                });
+                $(".deny").click(function () {
+                    var meetingId = $("#meetingId").val();
+                    var id = $(this).attr("data-id");
+                    var oy = 2;
+                    CallAjax("/Votes/MemberVotePost", `id=${id}&oy=${oy}`, ".preloader", function (response) {
+                        if (response.success) {
+                            MemberMeetingsInfoFuntion(meetingId);
+                        }
+                        else ShowAlert("Bilgiler alınamadı!");
+                    });
+                });
+                $('.retract').on('click', function () {
+                    var meetingId = $("#meetingId").val();
+                    var id = $(this).attr("data-id");
+                    var oy = 0;
+                    CallAjax("/Votes/MemberVotePost", `id=${id}&oy=${oy}`, ".preloader", function (response) {
+                        if (response.success) {
+                            MemberMeetingsInfoFuntion(meetingId);
+                        }
+                        else ShowAlert("Bilgiler alınamadı!");
+                    });
+                });
+            });
+        }
+    </script>
+</body>
+</html>

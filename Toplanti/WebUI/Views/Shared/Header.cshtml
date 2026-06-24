@@ -1,0 +1,51 @@
+﻿@using Business.Constants
+@using Core.Extensions
+@{
+    var _session = new Session();
+}
+<header class="topbar">
+    <nav class="navbar top-navbar navbar-expand-md navbar-dark">
+        <div class="navbar-header">
+            <a class="navbar-brand" href="/">
+                <b>
+                    <img src="/assets/images/muLogo.png" alt="homepage" class="dark-logo">
+                    <img src="/assets/images/muLogoTransparent.png" alt="homepage" class="light-logo">
+                </b>
+                <span class="font-bold">Toplantı</span><span class="font-light"> Sistemi</span>
+            </a>
+        </div>
+        <div class="navbar-collapse">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item"> <a class="nav-link nav-toggler d-block d-md-none waves-effect waves-dark" href="javascript:void(0)"><i class="ti-menu"></i></a> </li>
+                <li class="nav-item"> <a class="nav-link sidebartoggler d-none d-lg-block d-md-block waves-effect waves-dark" href="javascript:void(0)"><i class="icon-menu"></i></a> </li>
+                <li class="nav-item"><div class="nav-link">@ViewData["pageTitle"]</div></li>
+            </ul>
+            @await Component.InvokeAsync("TopRight")
+        </div>
+    </nav>
+</header>
+<aside class="left-sidebar">
+    <div class="scroll-sidebar">
+        <nav class="sidebar-nav">
+            <ul id="sidebarnav">
+                @await Component.InvokeAsync("Menu")
+            </ul>
+        </nav>
+    </div>
+    <div class="menu-bottom px-1 pb-1">
+@*         @if (_session.UserRoles.Count > 1)
+        {
+            <a href="/Account/SelectAccount"><div class="text-center text-white p-1 box mb-2 font-medium" style="background: #7c0f32;"> <i class="fas fa-exchange-alt"></i><span class="hidden-folded"> Hesap Değiştir</span></div></a>
+        } *@
+
+  @*       <div class="clear">
+            <div class="float-left"><span class="avatar btn-circle p-0" style="background-color: #7c0f32; color:white;">@_session.SelectedRole.RoleName.ToFirstLetters(true)</span></div>
+            <div class="clear-old hidden-folded pl-1">
+                <div class="font-medium">@_session.SelectedRole.RoleName</div>
+                @if(!_session.SelectedRole.RoleName.Equals("Sistem Yöneticisi")) { 
+                <span class="text-muted fa-sm" style="color: #7c0f32 !important;"><i class="fa fa-map-marker"></i>@_session.SelectedRole.Manager.DepartmentName.ToFirstLetters(true) @_session.SelectedRole.Manager.MeetingTypeName</span>}
+            </div>
+
+        </div> *@
+    </div>
+</aside>

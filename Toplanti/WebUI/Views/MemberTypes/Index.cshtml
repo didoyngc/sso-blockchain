@@ -1,0 +1,160 @@
+﻿@{ Layout = "_MainLayout"; }
+@section styles {
+    <link href="/eliteadmin/dataTables/css/dataTables.bootstrap4.css" rel="stylesheet" />
+    <link href="/eliteadmin/dataTables/css/responsive.dataTables.min.css" rel="stylesheet" />
+}
+<div class="row page-titles">
+    <div class="col-md-5 align-self-center">
+        <h4 class="text-themecolor">Toplantı Üye Türü</h4>
+    </div>
+</div>
+
+<div class="padding">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box">
+                <div class="box-body">
+                    <div class="div_sbox">
+                        <div>
+                            <h4 class="card-title">Toplantı Üye Tür Kayıt</h4>
+                            <input id="searchText" type="text" placeholder="Ara..." class="form-control-xs" style="text-align: left;">
+                            <div>
+                                <table class="table table-striped table-hover table-bordered" id="tableId">
+                                    <thead>
+                                        <tr>
+                                            <th>Toplantı Üye Tür Adı</th>
+                                            <th style="width:35px;">İşlem</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody_searchResults"></tbody>
+                                </table>
+                                <footer class="light lt p-a" style="padding: 1rem;background-color: #F6FAFB;">
+                                    <div class="row">
+                                        <div class="col-sm-8 hidden-xs">
+                                            <span class="pagingBox" id="pagedown"><i class="fa fa-chevron-left"></i></span>
+                                            <span class="pagingBox a_txtpage" style="padding: 4px !important;">
+                                                <input type="text" class="form-control-xs txt_page" id="txt_page" style="height: 26px; font-size: 12px;" />
+                                            </span>
+                                            <span class="pagingBox" id="pcount"></span>
+                                            <span class="pagingBox" id="pageup"><i class="fa fa-chevron-right"></i></span>
+                                        </div>
+                                        <div class="col-sm-4 text-right text-center-xs">
+                                            <small class="text-muted" style="font-size: 100%;">Toplam <span id="spn_total"></span> Toplantı Üye Türü</small>
+                                        </div>
+                                    </div>
+                                </footer>
+                                <a href="#" class="btn waves-effect waves-light btn-success MemberTypesUpdate" data-target='/MemberTypes/MemberTypesInfoUpdate/0'>Ekle</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form asp-action="MemberTypesInfoUpdatePost" asp-controller="MemberTypes" data-ajax-method="POST" data-ajax="true" data-ajax-update="formDetails" data-ajax-complete="OnComplete">
+    <div id="memberTypesUpdateModal" class="modal fade" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Toplantı Ekle/Düzenle</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="formDetails">
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success"> <i class="fa fa-check"></i>Kaydet</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+@section scripts{
+    <script src="/eliteadmin/dataTables/js/jquery.dataTables.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/dataTables.responsive.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/dataTables.buttons.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/buttons.flash.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/jszip.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/pdfmake.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/vfs_fonts.js"></script>
+    <script src="/eliteadmin/dataTables/js/buttons.html5.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/buttons.print.min.js"></script>
+    <script src="/eliteadmin/jqueryValidation/jquery.validate.min.js"></script>
+    <script src="/eliteadmin/jqueryValidation/jquery.unobtrusive-ajax.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#txt_page").val(1);
+            Paging($("#pageup"), $("#pagedown"), $("#txt_page"), page, GetMemberTypesPaging);
+            $('#searchText').keyup(function () {
+                var s = $(this).val();
+                if (timera != undefined) clearTimeout(timera);
+                timera = setTimeout(function () {
+                    $("#txt_page").val(1);
+                    GetMemberTypesPaging();
+                }, 500);
+            });
+        });
+        var pageIndex = 0;
+        var page = new Object();
+        page.Count = 1;
+        var pageSize = 10;
+        var timera = undefined;
+        function GetMemberTypesPaging() {
+            var pfilter = $("#searchText").val();
+            if ($("#txt_page").val()) pageIndex = $("#txt_page").val() - 1;
+            CallAjax("/MemberTypes/PagingAllMemberTypesInfo", `searchText=${pfilter}&pageIndex=${pageIndex}&pageSize=${pageSize}`, ".preloader", function (response) {
+                var tblson = "";
+                var totalrows = 0;
+                page.Count = 1;
+                var results = "";
+                if (response.data.length > 0) {
+                    if (response.data[0].totalRows) totalrows = response.data[0].totalRows;
+                    page.Count = Math.ceil(totalrows / pageSize);
+                    for (var i = 0; i < response.data.length; i++) {
+                        var item = response.data[i];
+                        results += "<tr class='" + (item.status ? "table-active" : "table-danger") +"'><td>" + item.memberTypeName + "</td><td><div class='btn-group btn-group-xs' role='group'><a class='btn-sm waves-effect waves-light btn-primary active MemberTypesUpdate' data-target='/MemberTypes/MemberTypesInfoUpdate/" + item.memberTypeID + "' role='button' aria-pressed='true'><span class='fas fa-pencil-alt' aria-hidden='true'></span></a></div></td></tr > ";
+                    }
+                }
+                else {
+                    results = "<tr><td colspan='7'>Aradığınız kriterlere uygun sonuç bulunanamamıştır.</td></tr>";
+                }
+                $("#pcount").html("/ " + page.Count);
+                $("#spn_total").html(totalrows);
+                $("#tbody_searchResults").html(results);
+            });
+        }
+        $(function () {
+            $("body").on("click", ".MemberTypesUpdate", function () {
+                var url = $(this).data("target");
+                $.post(url, function (data) { })
+                    .done(function (data) {
+                        $("#memberTypesUpdateModal .modal-body").html(data);
+                        $("#memberTypesUpdateModal").modal("show");
+                    })
+                    .fail(function () {
+                        $("#memberTypesUpdateModal .modal-body").text("Error!!");
+                        $("#memberTypesUpdateModal").modal("show");
+                    })
+
+            });
+        });
+        $(function () {
+            $("body").on("click", ".memberTypesInsert", function () {
+                var url = $(this).data("target");
+                $.post(url, function (data) { })
+                    .done(function (data) {
+                        $("#memberTypesInsertModal .modal-body").html(data);
+                        $("#memberTypesInsertModal").modal("show");
+                    })
+                    .fail(function () {
+                        $("#memberTypesInsertModal .modal-body").text("Error!!");
+                        $("#memberTypesInsertModal").modal("show");
+                    })
+            });
+        });
+    </script>
+}

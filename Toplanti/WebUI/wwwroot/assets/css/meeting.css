@@ -1,0 +1,337 @@
+﻿ .meeting-info{
+     position: absolute;
+     right: 33px;
+     top: 26px;
+     cursor: pointer;
+     font-size: 18px;
+     color: #34772A;
+ }
+
+ .meeting-menu{
+     height: 35px;
+     background-color: #4079b1;
+     border: 1px solid #0B240C;
+     padding: 4px;
+     margin-top: 4px;
+ }
+
+ .meeting_item {
+     display: inline-block;
+     border: 1px solid #7C7E83;
+     background: linear-gradient(to bottom, #e4e7eb, #bac7d3);
+     padding: 2px 10px;
+     margin-right: 10px;
+     cursor: pointer;
+     -webkit-box-shadow: 0 1px 0 rgba(0, 0, 0, .1);
+ }
+
+ .bold {
+     font-weight: bold;
+ }
+ .meeting-content{
+     font-size: 14px;
+     border: 1px solid #aaa;
+     padding: 0px 5px 5px 5px;
+     margin-top: 8px;
+ }
+
+.ui-state-default {
+    position: relative;
+    min-height: 21px;
+    border: 1px solid #45474a;
+    padding: 5px 5px 5px 15px;
+    margin-top: 4px;
+    background-color: #d9e1e9;
+    border-radius: 6px;
+    -webkit-box-shadow: 0 2px 2px #999;
+    cursor: move;
+}
+
+ #nav-tabContent{
+     border: 1px solid #d9d9d9;
+     margin-bottom: 10px;
+     padding: 15px
+ }
+#TopicText {
+    padding: 12px 20px;
+    box-sizing: border-box;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    background-color: #f8f8f8;
+}
+.passive {
+    background: linear-gradient(to bottom, #EBE8E8, #D6CDCD);
+    color: #999;
+    -webkit-box-shadow: 0 0 0;
+    border-color: #999;
+    cursor: default;
+}
+
+.selected_agenda {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 10px;
+    height: 100%;
+    border-right: 1px solid #999;
+    background: linear-gradient(to right, #A09D9D, #666);
+}
+
+.meetingInfosId {
+    position: absolute;
+    right: 33px;
+    top: 26px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+#fileClass {
+    height: auto;
+    padding: 4px 10px;
+    background-image: linear-gradient(#7c0f32, #7c0f32), linear-gradient(#e9ecef, #e9ecef);
+}
+
+#meetingSaveId {
+   /* position: absolute;
+    right: 12px;
+    top: 70px;*/
+    cursor: pointer;
+    padding: .25rem .5rem;
+    font-size: .76563rem;
+    line-height: 1.5;
+    border-radius: .2rem;
+    background-color: #4079b1;
+    border-color: #0B240C;
+    color: white;
+    float:right;
+}
+
+#meetingReadyId {
+    cursor: pointer;
+    padding: .25rem .5rem;
+    font-size: .76563rem;
+    line-height: 1.5;
+    border-radius: .2rem;
+    background-color: #008000;
+    border-color: #0B240C;
+    color: white;
+    float: right;
+}
+#meetingRemoveId {
+    cursor: pointer;
+    padding: .25rem .5rem;
+    font-size: .76563rem;
+    line-height: 1.5;
+    border-radius: .2rem;
+    background-color: #d91919;
+    border-color: #0B240C;
+    color: white;
+    float: right;
+}
+#meetingInfosId {
+   /* position: absolute;
+    right: 12px;
+    top: 4px;*/
+    cursor: pointer;
+    padding: .25rem .5rem;
+    font-size: .76563rem;
+    line-height: 1.5;
+    border-radius: .2rem;
+    background-color: #4079b1;
+    border-color: #0B240C;
+    color: white;
+    float:right;
+}
+
+#memberListId {
+    /*position: absolute;
+    right: 12px;
+    top: 37px;*/
+    cursor: pointer;
+    padding: .25rem .5rem;
+    font-size: .76563rem;
+    line-height: 1.5;
+    border-radius: .2rem;
+    background-color: #4079b1;
+    border-color: #0B240C;
+    color: white;
+    float:right;
+}
+.agenda_file a {
+    font-size: 12px;
+    color: #337E0F;
+}
+
+.hidden {
+    display: none;
+}
+
+.img_with_text_l {
+    margin-right: 5px;
+    width: 12px;
+}
+
+.ib {
+    display: inline-block;
+}
+
+.edit_file {
+    margin-left: 5px;
+    background-image: url(/assets/images/edit_s.png);
+    width: 13px;
+    height: 13px;
+    cursor: pointer;
+}
+.del_file {
+    margin-left: 5px;
+    background-image: url(/assets/images/close_s.png);
+    width: 11px;
+    height: 11px;
+    cursor: pointer;
+    background-position: 0px -12px;
+}
+.agenda_header {
+    background-color: #93b9df;
+}
+.draggable {
+    cursor: move;
+}
+.m_agenda {
+    position: relative;
+    min-height: 21px;
+    border: 1px solid #666;
+    padding: 5px 5px 5px 15px;
+    margin-top: 4px;
+    -webkit-box-shadow: 0 2px 2px #999;
+}
+
+.window_html {
+    position: relative;
+    padding: 10px;
+    font-size: 12px;
+}
+.mal_left {
+    display: inline-block;
+    width: 360px;
+    border: 1px solid #555;
+    overflow: hidden;
+}
+.left_upper {
+    padding: 5px 5px 5px 10px;
+    border-bottom: 1px solid #555;
+    overflow: hidden;
+}
+.search_wrapper {
+    position: relative;
+    border: 1px solid #999;
+    display: inline-block;
+    width: 338px;
+    height: 22px;
+    overflow: hidden;
+}
+#search_uName {
+    border: none;
+    width: 300px;
+    padding: 2px 5px;
+}
+#searchImg {
+    position: absolute;
+    top: 3px;
+    right: 2px;
+    width: 16px;
+    border-left: 1px solid #5EAB53;
+    font-size: 14px;
+    color: #5EAB53;
+    padding-left: 4px;
+}
+.mal_man {
+    padding: 5px;
+    height: 25px;
+    border-bottom: 1px solid #555;
+}
+#make_access {
+    float: right;
+    cursor: pointer;
+    color: #46983B;
+}
+#mal_container {
+    height: 435px;
+}
+.mal_right {
+    display: inline-block;
+    vertical-align: top;
+    width: 347px;
+    border: 1px solid #555;
+    padding: 5px;
+}
+.mal_rh {
+    text-align: right;
+    margin: 2px 8px 5px 0px;
+    color: #666;
+    vertical-align: top;
+}
+.mal_rc {
+    width: 334px;
+}
+.ib {
+    display: inline-block;
+}
+#access_list {
+    border: 1px solid #225518;
+    height: 470px;
+    overflow-y: auto;
+}
+.listed_user {
+    border-bottom: 1px solid #dadada;
+    height: 25px;
+}
+.reporter_selector:hover {
+    color: #333;
+}
+.reporter_selector {
+    padding: 4px 5px;
+    margin: 1px;
+    background-color: #ccc;
+    color: #aaa;
+    cursor: pointer;
+}
+.select_user:hover {
+    background-position: -12px 0px;
+}
+.select_user {
+    height: 11px;
+    width: 11px;
+    float: right;
+    margin: 7px;
+    background-image: url(/assets/images/plus_xs.png);
+    cursor: pointer;
+}
+.remove_mal {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    background-image: url(/assets/images/close.png);
+    margin-left: 4px;
+    vertical-align: top;
+    cursor: pointer;
+}
+.remove_mal:hover {
+    background-position: 0px 16px;
+}
+.listed_mal {
+    padding: 3px 5px;
+}
+.mal_uName {
+    display: inline-block;
+}
+#memberUserInfoId {
+    cursor: pointer;
+    padding: .25rem .5rem;
+    font-size: .76563rem;
+    line-height: 1.5;
+    border-radius: .2rem;
+    background-color: #fa6f46;
+    border-color: #f9663a;
+    color: white;
+}
+

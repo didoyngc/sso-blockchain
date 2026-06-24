@@ -1,0 +1,228 @@
+{
+  "apiBase": "http://localhost:3000",
+  "runs": 3,
+  "registerConcurrency": 25,
+  "containers": [
+    "dev-peer0.org2.example.com-sso_smartcontract_1.0-44d1226652d081210102ab6dda4239154c098faea0dbd40121ba6f4ad11d07e3",
+    "dev-peer0.org1.example.com-sso_smartcontract_1.0-44d1226652d081210102ab6dda4239154c098faea0dbd40121ba6f4ad11d07e3",
+    "orderer.example.com",
+    "peer0.org2.example.com",
+    "peer0.org1.example.com"
+  ],
+  "scenarios": [
+    {
+      "name": "250 TPS REST/Fabric",
+      "tps": 250,
+      "requests": 500,
+      "runs": [
+        {
+          "run": 1,
+          "tpsTarget": 250,
+          "requests": 500,
+          "success": 500,
+          "fail": 0,
+          "throughput": 109.5530236634531,
+          "elapsedSeconds": 4.564,
+          "latencyMs": {
+            "average": 426.8208776620004,
+            "min": 61.029833,
+            "max": 1993.660666,
+            "p95": 1601.167417,
+            "p99": 1986.635083
+          },
+          "resources": {
+            "samples": 3,
+            "averageCpuPercent": 4.996666666666666,
+            "maxCpuPercent": 6.91,
+            "averageMemoryMiB": 1064.8,
+            "maxMemoryMiB": 1119.35
+          },
+          "errors": {}
+        },
+        {
+          "run": 2,
+          "tpsTarget": 250,
+          "requests": 500,
+          "success": 500,
+          "fail": 0,
+          "throughput": 109.33741526350316,
+          "elapsedSeconds": 4.573,
+          "latencyMs": {
+            "average": 401.61720406000006,
+            "min": 61.265833,
+            "max": 2024.554625,
+            "p95": 1592.268875,
+            "p99": 2015.517083
+          },
+          "resources": {
+            "samples": 3,
+            "averageCpuPercent": 4.8566666666666665,
+            "maxCpuPercent": 6.359999999999999,
+            "averageMemoryMiB": 1106.3166666666666,
+            "maxMemoryMiB": 1146.26
+          },
+          "errors": {}
+        },
+        {
+          "run": 3,
+          "tpsTarget": 250,
+          "requests": 500,
+          "success": 500,
+          "fail": 0,
+          "throughput": 109.60105217010083,
+          "elapsedSeconds": 4.562,
+          "latencyMs": {
+            "average": 394.4112626500002,
+            "min": 56.590291,
+            "max": 2016.18475,
+            "p95": 1595.104708,
+            "p99": 2004.820542
+          },
+          "resources": {
+            "samples": 3,
+            "averageCpuPercent": 5.636666666666667,
+            "maxCpuPercent": 5.99,
+            "averageMemoryMiB": 1073.9599999999998,
+            "maxMemoryMiB": 1115.4499999999998
+          },
+          "errors": {}
+        }
+      ],
+      "summary": {
+        "name": "250 TPS REST/Fabric",
+        "tpsTarget": 250,
+        "requestsPerRun": 500,
+        "runs": 3,
+        "totalRequests": 1500,
+        "totalSuccess": 1500,
+        "totalFail": 0,
+        "throughputCI95": {
+          "mean": 109.49716369901904,
+          "halfWidth": 0.3488382090850858,
+          "lower": 109.14832548993395,
+          "upper": 109.84600190810413
+        },
+        "avgLatencyCI95": {
+          "mean": 407.6164481240002,
+          "halfWidth": 42.27676392335186,
+          "lower": 365.3396842006484,
+          "upper": 449.89321204735205
+        },
+        "p95LatencyMs": 1595.104708,
+        "p99LatencyMs": 2004.820542,
+        "maxLatencyMs": 2024.554625,
+        "avgCpuPercent": 5.163333333333333,
+        "maxCpuPercent": 6.91,
+        "avgMemoryMiB": 1081.6922222222222,
+        "maxMemoryMiB": 1146.26
+      }
+    },
+    {
+      "name": "1000 TPS REST/Fabric",
+      "tps": 1000,
+      "requests": 1000,
+      "runs": [
+        {
+          "run": 1,
+          "tpsTarget": 1000,
+          "requests": 1000,
+          "success": 1000,
+          "fail": 0,
+          "throughput": 219.34634788330774,
+          "elapsedSeconds": 4.559,
+          "latencyMs": {
+            "average": 814.7238332749996,
+            "min": 88.708708,
+            "max": 2005.8145,
+            "p95": 1997.410125,
+            "p99": 2002.027541
+          },
+          "resources": {
+            "samples": 3,
+            "averageCpuPercent": 12.770000000000001,
+            "maxCpuPercent": 22.869999999999997,
+            "averageMemoryMiB": 1105.8300000000002,
+            "maxMemoryMiB": 1207.02
+          },
+          "errors": {}
+        },
+        {
+          "run": 2,
+          "tpsTarget": 1000,
+          "requests": 1000,
+          "success": 1000,
+          "fail": 0,
+          "throughput": 219.05805038335157,
+          "elapsedSeconds": 4.565,
+          "latencyMs": {
+            "average": 693.8367223929997,
+            "min": 91.450166,
+            "max": 2016.737084,
+            "p95": 2004.166333,
+            "p99": 2008.773542
+          },
+          "resources": {
+            "samples": 3,
+            "averageCpuPercent": 8.15,
+            "maxCpuPercent": 9.629999999999999,
+            "averageMemoryMiB": 1086.6699999999998,
+            "maxMemoryMiB": 1129.6100000000001
+          },
+          "errors": {}
+        },
+        {
+          "run": 3,
+          "tpsTarget": 1000,
+          "requests": 1000,
+          "success": 1000,
+          "fail": 0,
+          "throughput": 219.2982456140351,
+          "elapsedSeconds": 4.56,
+          "latencyMs": {
+            "average": 531.5504323760003,
+            "min": 87.426916,
+            "max": 2008.431333,
+            "p95": 1659.034292,
+            "p99": 2004.095208
+          },
+          "resources": {
+            "samples": 3,
+            "averageCpuPercent": 9.823333333333332,
+            "maxCpuPercent": 12.559999999999999,
+            "averageMemoryMiB": 1104.6200000000001,
+            "maxMemoryMiB": 1149.02
+          },
+          "errors": {}
+        }
+      ],
+      "summary": {
+        "name": "1000 TPS REST/Fabric",
+        "tpsTarget": 1000,
+        "requestsPerRun": 1000,
+        "runs": 3,
+        "totalRequests": 3000,
+        "totalSuccess": 3000,
+        "totalFail": 0,
+        "throughputCI95": {
+          "mean": 219.23421462689814,
+          "halfWidth": 0.383698276002246,
+          "lower": 218.8505163508959,
+          "upper": 219.61791290290037
+        },
+        "avgLatencyCI95": {
+          "mean": 680.0369960146666,
+          "halfWidth": 353.0000529542522,
+          "lower": 327.03694306041433,
+          "upper": 1033.0370489689187
+        },
+        "p95LatencyMs": 1997.410125,
+        "p99LatencyMs": 2004.095208,
+        "maxLatencyMs": 2016.737084,
+        "avgCpuPercent": 10.247777777777777,
+        "maxCpuPercent": 22.869999999999997,
+        "avgMemoryMiB": 1099.04,
+        "maxMemoryMiB": 1207.02
+      }
+    }
+  ]
+}

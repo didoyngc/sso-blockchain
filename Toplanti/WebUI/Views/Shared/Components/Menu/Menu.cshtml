@@ -1,0 +1,23 @@
+﻿@model List<Menus>
+
+@foreach (var topMenu in Model.Where(p => p.TopMenuId == null).OrderBy(p => p.Queue))
+{
+    @if (topMenu.Url == null)
+    {
+        <li>
+            <a class="has-arrow waves-effect waves-dark" aria-expanded="true"><i class="@topMenu.IconClass"></i><span class="hide-menu">@topMenu.MenuName</span></a>
+            <ul aria-expanded="true" class="collapse">
+                @foreach (var menu in Model.Where(p => p.TopMenuId == topMenu.MenusID).OrderBy(p => p.Queue))
+                {
+                    <li><a href="@menu.Url">@menu.MenuName</a></li>
+                }
+            </ul>
+        </li>
+    }
+    else
+    {
+        <li>
+            <a class="waves-effect waves-dark" href="@topMenu.Url" aria-expanded="false"><i class="@topMenu.IconClass"></i><span class="hide-menu">@topMenu.MenuName</span></a>
+        </li>
+    }
+}

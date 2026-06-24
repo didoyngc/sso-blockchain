@@ -1,0 +1,84 @@
+﻿@model LoginModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title> Muğla Sıtkı Koçman Üniversitesi Toplantı Yönetim Sistemi</title>
+    <meta name="description" content="Muğla Sıtkı Koçman Üniversitesi - Sistem Adı" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimal-ui" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-barstyle" content="black-translucent">
+    <link rel="apple-touch-icon" href="images/logo.png">
+    <meta name="apple-mobile-web-app-title" content="Flatkit">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="shortcut icon" sizes="196x196" href="~/Asset/images/favicon.png">
+    <link rel="stylesheet" href="/Asset/css/animate.css/animate.min.css" type="text/css" />
+    <link rel="stylesheet" href="/Asset/css/glyphicons/glyphicons.css" type="text/css" />
+    <link rel="stylesheet" href="/Asset/css/font-awesome/css/font-awesome.min.css" type="text/css" />
+    <link rel="stylesheet" href="/Asset/css/material-design-icons/material-design-icons.css" type="text/css" />
+    <link rel="stylesheet" href="/Asset/css/ionicons/css/ionicons.min.css" type="text/css" />
+    <link rel="stylesheet" href="/Asset/css/simple-line-icons/css/simple-line-icons.css" type="text/css" />
+    <link rel="stylesheet" href="/Asset/css/bootstrap/dist/css/bootstrap.min.css" type="text/css" />
+    <script src="/Asset/libs/jquery/dist/jquery.js"></script>
+    <link rel="stylesheet" href="/Asset/css/styles/app.css" type="text/css" />
+    <link rel="stylesheet" href="/Asset/css/styles/style.css" type="text/css" />
+    <link rel="stylesheet" href="/Asset/css/styles/font.css" type="text/css" />
+    <link rel="stylesheet" href="/LoginBootstrap/css/customLogin.css" type="text/css" />
+</head>
+<body>
+    <script>
+        $(function () {
+            $("#submitForm").one("click", function (event) {
+                $('form').submit();
+            });
+        });
+    </script>
+    <div class="app" id="app">
+        <div class="b-t">
+            <div class="center-block   w-auto-xs  bg-white-box">
+                <div></div>
+                <div class="login100-form-title" style="background-image: url(/LoginBootstrap/images/images.jpg); ">
+                    <span class="login100-form-title-1">
+                        <img src="/LoginBootstrap/images/muLogo.png" style=" display: block; margin-left: auto; margin-right: auto; width: 50px;" /><br />
+                        Toplantı Yönetim Sistemi<br />
+                        Kullanıcı Girişi
+                    </span>
+                </div>
+                <hr />
+                <div class="p-a-md">
+                    <div class="m-y text-sm">
+                    </div>
+                    @if (TempData["ErrorMessage"] != null)
+                    {<div class="alert alert-danger" role="alert">@TempData["ErrorMessage"].ToString()</div>}
+                    <form method="post">
+                        <div class="form-group">
+                            <label>E-Posta</label>
+                            <input asp-for=UserMail type="text" class="form-control" placeholder="E-Posta" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Parola</label>
+                            <input asp-for=Password type="password" class="form-control" placeholder="Parola" required />
+                        </div>
+                        <button id="submitForm" class="btn btn-block info text-white m-b-sm" style="background-color: #565a9e" ;">
+                            <i class="fa fa-sign-in pull-left"></i>
+                            Giriş Yap
+                        </button>
+                    </form>
+                    <div class="m-y text-right">
+                        <a href="https://kimlik.mu.edu.tr" target="_blank">Parolamı Unuttum?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+
+
+

@@ -1,0 +1,25 @@
+﻿@model Departments
+@if (Model != null)
+{
+    <div class="row">
+        <div class="col-12">
+            @Html.HiddenFor(x => x.DepartmentID)
+            <div class="form-group">
+                <label for="recipient-name" class="control-label">Toplantı Türü</label>
+                @Html.TextBoxFor(x => x.DepartmentName, new { @class = "form-control", @required = "required" })
+            </div>
+            <div class="form-group">
+                <label for="recipient-name" class="control-label">Durumu</label>
+                <select class="form-control" name="Status" id="Status">
+                    <option value="True">Aktif</option>
+                    <option value="False">Pasif</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript">
+                $(document).ready(function () {
+                    $("#Status option[value=@Model?.Status]").prop('selected', true);
+             });
+    </script>
+}

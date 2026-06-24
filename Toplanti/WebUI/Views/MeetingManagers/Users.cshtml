@@ -1,0 +1,292 @@
+﻿@using Business.Constants
+@using Core.Extensions
+@model Users
+@{
+    Layout = "_MainLayout";
+    var _session = new Session();
+}
+@section styles {
+    <link href="/eliteadmin/dataTables/css/dataTables.bootstrap4.css" rel="stylesheet" />
+    <link href="/eliteadmin/dataTables/css/responsive.dataTables.min.css" rel="stylesheet" />
+    <link href="/assets/css/meeting.css" rel="stylesheet" />
+}
+<div class="row page-titles">
+    <div class="col-md-5 align-self-center">
+        <h4 class="text-themecolor">Kullanıcı Ekranı</h4>
+    </div>
+</div>
+<div class="padding">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="btn waves-effect waves-light btn-success float-right mb-1 userMemberInfosId"><i class=" fas fa-plus-circle"></i> Kullanıcı Ekle</div>
+            <div class="box">
+                <div class="box-body">
+                    <div class="div_sbox">
+                        <div>
+                            <h4 class="card-title">Kullanıcı Kayıt</h4>
+                            <input id="searchText" type="text" placeholder="Ara..." class="form-control-xs" style="text-align: left;">
+                            <div>
+                                <input type="hidden" value="" id="UserId" name="UserId" />
+                                <table class="table table-hover table-bordered" id="tableId">
+                                    <thead>
+                                        <tr>
+                                            <th>Ad Soyad</th>
+                                            <th>Unvan</th>
+                                            <th>T.C. Kimlik No</th>
+                                            <th>e-Posta</th>
+                                            <th>GSM</th>
+                                            <th>Telefon Numarası</th>
+                                            <th style="width:40px;">İşlem</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody_searchResults"></tbody>
+                                </table>
+                                <footer class="light lt p-a" style="padding: 1rem;background-color: #F6FAFB;">
+                                    <div class="row">
+                                        <div class="col-sm-8 hidden-xs">
+                                            <span class="pagingBox" id="pagedown"><i class="fa fa-chevron-left"></i></span>
+                                            <span class="pagingBox a_txtpage" style="padding: 4px !important;">
+                                                <input type="text" class="form-control-xs txt_page" id="txt_page" style="height: 26px; font-size: 12px;" />
+                                            </span>
+                                            <span class="pagingBox" id="pcount"></span>
+                                            <span class="pagingBox" id="pageup"><i class="fa fa-chevron-right"></i></span>
+                                        </div>
+                                        <div class="col-sm-4 text-right text-center-xs">
+                                            <small class="text-muted" style="font-size: 100%;">Toplam <span id="spn_total"></span> Kullanıcı</small>
+                                        </div>
+                                    </div>
+                                </footer>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="userMemberModal" class="modal fade" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Kullanıcı Ekle/Güncelle</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <input class="form-control" type="hidden" id="UserID" name="UserID" value="0" />
+                        <div class="form-group">
+                            <label class="control-label">e-Posta</label>
+                            <div class="input-group mb-3">
+                                <input class="form-control" type="text" id="ePostaId" name="Mail" required />
+                                <div class="input-group-append">
+                                    <button class="btn btn-dark userInfo" type="button">Bilgileri Getir</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label">Ad</label>
+                            <input class="form-control" type="text" id="FirstName" name="FirstName" readonly="readonly" />
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label">Soyad</label>
+                            <input class="form-control" type="text" id="LastName" name="LastName" readonly="readonly" />
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label">T.C Numarası</label>
+                            <input class="form-control" type="text" id="Tc" name="Tc"  readonly="readonly" />
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label">Unvan</label>
+                            <input class="form-control" type="text" id="Unvan" name="Unvan" readonly="readonly" />
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label">GSM</label>
+                            <input class="form-control" type="text" id="Gsm" name="Gsm" readonly="readonly" />
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label">Telefon Numarası</label>
+                            <input class="form-control" type="text" id="Phone" name="Phone" readonly="readonly" />
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label">Durumu</label>
+                            <select class="form-control" name="Status" id="Status">
+                                <option value="True">Aktif</option>
+                                <option value="False">Pasif</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-success" id="userMemberSubmitId"> <i class="fa fa-check"></i> Kaydet</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button>
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts {
+    <script src="/eliteadmin/dataTables/js/jquery.dataTables.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/dataTables.responsive.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/dataTables.buttons.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/buttons.flash.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/jszip.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/pdfmake.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/vfs_fonts.js"></script>
+    <script src="/eliteadmin/dataTables/js/buttons.html5.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/buttons.print.min.js"></script>
+    <script src="/eliteadmin/jqueryValidation/jquery.validate.min.js"></script>
+    <script src="/eliteadmin/jqueryValidation/jquery.unobtrusive-ajax.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#txt_page").val(1);
+            Paging($("#pageup"), $("#pagedown"), $("#txt_page"), page, GetUsersPaging);
+            $('#searchText').keyup(function () {
+                var s = $(this).val();
+                if (timera != undefined) clearTimeout(timera);
+                timera = setTimeout(function () {
+                    $("#txt_page").val(1);
+                    GetUsersPaging();
+                }, 500);
+            });
+            var orgEPosta = $('#ePostaId').val().trim();
+            $(".userInfo").click(function () {
+                var eposta = $('#ePostaId').val().trim();
+                if (Validate(eposta)) {
+                    CallAjax("/UserAuthorization/FetchUserInfo", `eposta=${eposta}`, ".preloader", function (response) {
+                        if (response.success) {
+                            data = response.data;
+                            if ($('#Tc').val() != data.tc && orgEPosta != "") ShowAlert("Girilen e-posta adresi güncellenecek personele ait olmalıdır.");
+                            else {
+                                $('#FirstName').val(data.firstName);
+                                $('#LastName').val(data.lastName);
+                                $('#Tc').val(data.tc);
+                                $('#Unvan').val(data.unvan);
+                                $('#Gsm').val(data.gsm);
+                                $('#Phone').val(data.phone);
+                            }
+                        }
+                        else { ShowAlert(response.message); }
+                    });
+                }
+            });
+        });
+        var pageIndex = 0;
+        var page = new Object();
+        page.Count = 1;
+        var pageSize = 10;
+        var timera = undefined;
+        function GetUsersPaging() {
+            var pfilter = $("#searchText").val();
+            if ($("#txt_page").val()) pageIndex = $("#txt_page").val() - 1;
+            CallAjax("/MeetingManagers/PagingAllDefaultMembersInfo", `searchText=${pfilter}&pageIndex=${pageIndex}&pageSize=${pageSize}`, ".preloader", function (response) {
+                var tblson = "";
+                var totalrows = 0;
+                page.Count = 1;
+                var results = "";
+                if (response.data.length > 0) {
+                    if (response.data[0].totalRows) totalrows = response.data[0].totalRows;
+                    page.Count = Math.ceil(totalrows / pageSize);
+                    for (var i = 0; i < response.data.length; i++) {
+                        var item = response.data[i];
+                        results += "<tr class='" + (item.status ? "table-active" : "table-danger") + "' style='cursor: pointer;'><td>" + item.firstName + " " + item.lastName + "</td><td>" + item.unvan + "</td><td>" + item.tc + "</td><td>" + item.mail + "</td><td>" + item.gsm + "</td><td>" + item.phone + "</td><td><i class='fas fa-pencil-alt' id='memberUserInfoId' title='Kullanıcı Bilgileri' data-id='" + item.mail + "'></i></td></tr>";
+                    }
+                }
+                else {
+                    results = "<tr><td colspan='7'>Aradığınız kriterlere uygun sonuç bulunanamamıştır.</td></tr>";
+                }
+                $("#pcount").html("/ " + page.Count);
+                $("#spn_total").html(totalrows);
+                $("#tbody_searchResults").html(results);
+            });
+
+            $(".userMemberInfosId").click(function () {
+                Clear();
+                $("#userMemberModal").modal("show");
+            });
+            $("#userMemberSubmitId").unbind("click").click(function () {
+                var id = $("#UserID").val();
+                userMemberInfoInsert(id);
+            });
+            $(document).on("click", "#memberUserInfoId", function () {
+                var mail = $(this).attr("data-id");
+                userMemberUpdateInsert(mail);
+            });
+        }
+        
+        function Validate(eposta) {
+            var regex = /^([\w-\.]+@@([\w-]+\.)+[\w-]{2,4})?$/;
+            if ($('#ePostaId').val().trim() == "") {
+                ShowAlert('ePosta boş geçilemez!'); return false;
+            }
+            else if (!regex.test(eposta)) { ShowAlert('Geçerli bir ePosta giriniz!'); return false; }
+            else return true;
+        }
+        function userMemberUpdateInsert(eposta) {
+            if (eposta != null) {
+                CallAjax("/UserAuthorization/FetchUserInfo", `eposta=${eposta}`, ".preloader", function (response) {
+                    if (response.success) {
+                        data = response.data;
+                        $('#UserID').val(data.userID);
+                            $('#ePostaId').val(data.mail);
+                            $('#FirstName').val(data.firstName);
+                            $('#LastName').val(data.lastName);
+                            $('#Tc').val(data.tc);
+                            $('#Unvan').val(data.unvan);
+                            $('#Gsm').val(data.gsm);
+                            $('#Phone').val(data.phone);
+                            $('#Status').val(data.status);
+                        $("#userMemberModal").modal("show");
+                    }
+                    else { ShowAlert(response.message); }
+                });
+            }
+        }
+        function userMemberInfoInsert(id) {
+            var formdata = new FormData();
+            formdata.append("UserID", id);
+            formdata.append("Mail", $("#ePostaId").val());
+            formdata.append("FirstName", $("#FirstName").val());
+            formdata.append("LastName", $("#LastName").val());
+            formdata.append("Tc", $("#Tc").val());
+            formdata.append("Unvan", $("#Unvan").val());
+            formdata.append("Gsm", $("#Gsm").val());
+            formdata.append("Phone", $("#Phone").val());
+            formdata.append("Status", $("#Status").val());
+            $.ajax({
+                type: "POST",
+                url: '/MeetingManagers/UserMemberInfoPost',
+                data: formdata,
+                success: function (rdata) {
+                    if (rdata.success) {
+                        $("#userMemberModal").modal("hide");
+                        location.reload();
+                    }
+                    else ShowAlert(rdata.message);
+                    $(".preloader").hide();
+                },
+                processData: false,
+                contentType: false,
+                error: function () {
+                    ShowAlert('Teknik bir hata oluştu.');
+                    $(".preloader").hide();
+                }
+            });
+        }
+        function Clear() {
+            $('#UserID').val("0");
+            $("#ePostaId").val("");
+            $("#Mail").val("");
+            $("#FirstName").val("");
+            $("#LastName").val("");
+            $("#Tc").val("");
+            $("#Unvan").val("");
+            $("#Gsm").val("");
+            $("#Phone").val("");
+        }
+
+    </script>
+}

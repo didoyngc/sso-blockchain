@@ -1,0 +1,58 @@
+test:
+  name: sso-totp-benchmark
+  description: Benchmarking TOTP Verification on Multi-Org Fabric
+  workers:
+    type: local
+    number: 10
+  rounds:
+    - label: TOTP-Verification-20-Users
+      description: Simulating 20 concurrent users authenticating
+      txNumber: 1000
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 20
+      workload:
+        module: workload/totp-verify.js
+        arguments:
+          poolSize: 150
+    - label: TOTP-Verification-200-Users
+      description: Simulating 200 concurrent users authenticating
+      txNumber: 5000
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 100
+      workload:
+        module: workload/totp-verify.js
+        arguments:
+          poolSize: 600
+    - label: TOTP-Verification-500-Users
+      description: Simulating 500 concurrent users authenticating
+      txNumber: 10000
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 250
+      workload:
+        module: workload/totp-verify.js
+        arguments:
+          poolSize: 1200
+    - label: TOTP-Verification-Extreme-Load
+      description: Pushing the blockchain ceiling with 1000 TPS
+      txNumber: 20000
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 1000
+      workload:
+        module: workload/totp-verify.js
+        arguments:
+          poolSize: 2400
+
+monitor:
+  type:
+    - docker
+  docker:
+    containers:
+      - all

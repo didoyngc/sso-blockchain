@@ -1,0 +1,236 @@
+﻿@using Business.Constants
+@using Core.Extensions
+@model Users
+@{ Layout = "_MainLayout"; 
+    var _session = new Session();
+}
+@section styles {
+    <link href="/eliteadmin/dataTables/css/dataTables.bootstrap4.css" rel="stylesheet" />
+    <link href="/eliteadmin/dataTables/css/responsive.dataTables.min.css" rel="stylesheet" />
+}
+<div class="row page-titles">
+    <div class="col-md-5 align-self-center">
+        <h4 class="text-themecolor">Kullanıcı Ekranı</h4>
+    </div>
+</div>
+<div class="padding">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="btn waves-effect waves-light btn-success float-right mb-1 userUpdate" data-target="/UserAuthorization/UserUpdate/0"><i class=" fas fa-plus-circle"></i> Kullanıcı Ekle</div>
+            <div class="box">
+                <div class="box-body">
+                    <div class="div_sbox">
+                        <div>
+                            <h4 class="card-title">Kullanıcı Kayıt</h4>
+                            <input id="searchText" type="text" placeholder="Ara..." class="form-control-xs" style="text-align: left;">
+                            <div>
+                                <input type="hidden" value="" id="UserId" name="UserId" />
+                                <table class="table table-hover table-bordered" id="tableId">
+                                    <thead>
+                                        <tr>
+                                            <th>Ad Soyad</th>
+                                            <th>Unvan</th>
+                                            <th>T.C. Kimlik No</th>
+                                            <th>e-Posta</th>
+                                            <th>GSM</th>
+                                            <th>Telefon Numarası</th>
+                                            <th style="width:73px;">İşlem</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody_searchResults"></tbody>
+                                </table>
+                                <footer class="light lt p-a" style="padding: 1rem;background-color: #F6FAFB;">
+                                    <div class="row">
+                                        <div class="col-sm-8 hidden-xs">
+                                            <span class="pagingBox" id="pagedown"><i class="fa fa-chevron-left"></i></span>
+                                            <span class="pagingBox a_txtpage" style="padding: 4px !important;">
+                                                <input type="text" class="form-control-xs txt_page" id="txt_page" style="height: 26px; font-size: 12px;" />
+                                            </span>
+                                            <span class="pagingBox" id="pcount"></span>
+                                            <span class="pagingBox" id="pageup"><i class="fa fa-chevron-right"></i></span>
+                                        </div>
+                                        <div class="col-sm-4 text-right text-center-xs">
+                                            <small class="text-muted" style="font-size: 100%;">Toplam <span id="spn_total"></span> Kullanıcı</small>
+                                        </div>
+                                    </div>
+                                </footer>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<form asp-action="UserInfoUpdatePost" asp-controller="UserAuthorization" data-ajax-method="POST" data-ajax="true" data-ajax-update="formDetails" data-ajax-complete="OnComplete">
+    <div id="userUpdateModal" class="modal fade" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Kullanıcı Ekle/Güncelle</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success"> <i class="fa fa-check"></i>Kaydet</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<form asp-action="UserManagerInfoPost" asp-controller="UserAuthorization" data-ajax-method="POST" data-ajax="true" data-ajax-update="formDetails" data-ajax-complete="OnComplete">
+    <div id="userManagerModal" class="modal fade" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Kullanıcı Yönetici Yetkisi Ekleme/Düzenle</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button></div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<form asp-action="UserManagerUpdatePost" asp-controller="UserAuthorization" data-ajax-method="POST" data-ajax="true" data-ajax-update="formDetails" data-ajax-complete="OnComplete">
+    <div id="userManagerUpdateModal" class="modal fade" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Kullanıcı Yönetici Yetkisi Ekleme/Düzenle</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<form asp-action="UserManagerInsertPost" asp-controller="UserAuthorization" data-ajax-method="POST" data-ajax="true" data-ajax-update="formDetails" data-ajax-complete="OnComplete">
+    <div id="userManagerInsertModal" class="modal fade" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Kullanıcı Yönetici Yetkisi Ekleme/Düzenle</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success"> <i class="fa fa-check"></i>Kaydet</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section scripts{
+    <script src="/eliteadmin/dataTables/js/jquery.dataTables.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/dataTables.responsive.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/dataTables.buttons.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/buttons.flash.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/jszip.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/pdfmake.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/vfs_fonts.js"></script>
+    <script src="/eliteadmin/dataTables/js/buttons.html5.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/buttons.print.min.js"></script>
+    <script src="/eliteadmin/jqueryValidation/jquery.validate.min.js"></script>
+    <script src="/eliteadmin/jqueryValidation/jquery.unobtrusive-ajax.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#txt_page").val(1);
+            Paging($("#pageup"), $("#pagedown"), $("#txt_page"), page, GetUsersPaging);
+            $('#searchText').keyup(function () {
+                var s = $(this).val();
+                if (timera != undefined) clearTimeout(timera);
+                timera = setTimeout(function () {
+                    $("#txt_page").val(1);
+                    GetUsersPaging();
+                }, 500);
+            });
+        });
+        var pageIndex = 0;
+        var page = new Object();
+        page.Count = 1;
+        var pageSize = 10;
+        var timera = undefined;
+        function GetUsersPaging() {
+            var pfilter = $("#searchText").val();
+            if ($("#txt_page").val()) pageIndex = $("#txt_page").val() - 1;
+            CallAjax("/UserAuthorization/PagingAllUsersInfo", `searchText=${pfilter}&pageIndex=${pageIndex}&pageSize=${pageSize}`, ".preloader", function (response) {
+                var tblson = "";
+                var totalrows = 0;
+                page.Count = 1;
+                var results = "";
+                if (response.data.length > 0) {
+                    if (response.data[0].totalRows) totalrows = response.data[0].totalRows;
+                    page.Count = Math.ceil(totalrows / pageSize);
+                    for (var i = 0; i < response.data.length; i++) {
+                        var item = response.data[i];
+                        var rolControlId = @_session.SelectedRole.UserRoleTypeId;
+                        results += "<tr class='" + (item.status ? "table-active" : "table-danger") + "' style='cursor: pointer;'><td>" + item.firstName + " " + item.lastName + "</td><td>" + item.unvan + "</td><td>" + item.tc + "</td><td>" + item.mail + "</td><td>" + item.gsm + "</td><td>" + item.phone + "</td><td><div class='btn-group btn-group-xs' role='group'><a class='btn-sm waves-effect waves-light btn-primary active userUpdate' data-target='/UserAuthorization/UserUpdate/" + item.userID + "' role='button' aria-pressed='true'><span class='fas fa-pencil-alt' aria-hidden='true'></span></a><div class='btn-sm waves-effect waves-light btn-success btn-group-sm active userManager' data-target='/UserAuthorization/GetMeetingManagerInfo/" + item.userID + "' role = 'button' aria-pressed='true'><span class='fas fa-key' aria-hidden='true'></span></div></td></tr>";
+                    }
+                }
+                else {
+                    results = "<tr><td colspan='7'>Aradığınız kriterlere uygun sonuç bulunanamamıştır.</td></tr>";
+                }
+                $("#pcount").html("/ " + page.Count);
+                $("#spn_total").html(totalrows);
+                $("#tbody_searchResults").html(results);
+
+                $(".fa-user-plus").click(function () {
+                    var id = $(this).data("id");
+                    $("#UserId").val(id);
+                });
+            });
+        }
+      
+        $(function () {
+            $("body").on("click", ".userUpdate", function () {
+                var url = $(this).data("target");
+                $("#userUpdateModal").find("button[type='submit']").prop("disabled", false);
+                $.post(url, function (data) { })
+                    .done(function (data) {
+                        $("#userUpdateModal .modal-body").html(data);
+                        $("#userUpdateModal").modal("show");
+                    })
+                    .fail(function () {
+                        $("#userUpdateModal .modal-body").text("Error!!");
+                        $("#userUpdateModal").modal("show");
+                    })
+
+            });
+            $("body").on("click", ".userManager", function () {
+                var url = $(this).data("target");
+                $("#userManagerModal").find("button[type='submit']").prop("disabled", false);
+                $.post(url, function (data) { })
+                    .done(function (data) {
+                        $("#userManagerModal .modal-body").html(data);
+                        $("#userManagerModal").modal("show");
+                    })
+                    .fail(function () {
+                        $("#userManagerModal .modal-body").text("Error!!");
+                        $("#userManagerModal").modal("show");
+                    })
+
+            });
+        });
+    </script>
+}

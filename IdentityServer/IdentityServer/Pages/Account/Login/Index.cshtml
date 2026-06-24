@@ -1,0 +1,116 @@
+@page
+@model duende.deneme.ui.Pages.Login.Index
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>SSO</title>
+    <meta name="description" content="Duende IdentitySErver - SSO" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimal-ui" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-barstyle" content="black-translucent">
+     <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon.png">
+
+    <meta name="apple-mobile-web-app-title" content="Flatkit">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <link rel="stylesheet" href="/login-bootstrap/animate.css/animate.min.css" type="text/css" />
+    <link rel="stylesheet" href="/login-bootstrap/glyphicons/glyphicons.css" type="text/css" />
+    <link rel="stylesheet" href="/login-bootstrap/font-awesome/css/font-awesome.min.css" type="text/css" />
+    <link rel="stylesheet" href="/login-bootstrap/material-design-icons/material-design-icons.css" type="text/css" />
+    <link rel="stylesheet" href="/login-bootstrap/ionicons/css/ionicons.min.css" type="text/css" />
+    <link rel="stylesheet" href="/login-bootstrap/simple-line-icons/css/simple-line-icons.css" type="text/css" />
+    <link rel="stylesheet" href="/login-bootstrap/bootstrap/dist/css/bootstrap.min.css" type="text/css" />
+    <link rel="stylesheet" href="/login-bootstrap/styles/app.css" type="text/css" />
+    <link rel="stylesheet" href="/login-bootstrap/styles/style.css" type="text/css" />
+    <link rel="stylesheet" href="/login-bootstrap/styles/font.css" type="text/css" />
+    <link rel="stylesheet" href="/login-bootstrap/customLogin.css" type="text/css" />
+    <script src="/login-bootstrap/jquery.js"></script>
+   
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="b-t">
+            <div class="center-block   w-auto-xs  bg-white-box">
+                <div></div>
+                <div class="login100-form-title">
+                    <span class="login100-form-title-1">
+                        
+                        SSO<br />
+                        Kullanıcı Girişi
+                    </span>
+                </div>
+                <hr />
+                <div class="p-a-md">
+                    <div class="m-y text-sm">
+                    </div>
+                    @* @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger" role="alert">@TempData["ErrorMessage"].ToString()</div>
+                    } *@
+                    <form asp-page="/Account/Login/Index">
+                        <input type="hidden" asp-for="Input.ReturnUrl" />
+                        <div class="form-group">
+                            <label>E-Posta</label>
+                            <input class="form-control" placeholder="Username" asp-for="Input.Username" autofocus>
+                        </div>
+                        <div class="form-group">
+                            <label>Parola</label>
+                            <input type="password" class="form-control" placeholder="Password" asp-for="Input.Password" autocomplete="off">
+                        </div>
+                        <button class="btn btn-primary" name="Input.Button" value="login">
+                            <i class="fa fa-sign-in pull-left"></i>
+                            Giriş Yap
+                        </button>
+                        @* <button id="submitForm" class="btn btn-block info text-white m-b-sm" style="background-color: #565a9e" ;"> 
+                            
+                        </button>*@
+                    </form>
+                    <div class="m-y text-right">
+                        <a href="" target="_blank">Parolamı Unuttum?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @if (Model.View.VisibleExternalProviders.Any())
+        {
+            <div class="col-sm-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>External Account</h2>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-inline">
+                            @foreach (var provider in Model.View.VisibleExternalProviders)
+                            {
+                                <li class="list-inline-item">
+                                    <a class="btn btn-secondary"
+                                       asp-page="/ExternalLogin/Challenge"
+                                       asp-route-scheme="@provider.AuthenticationScheme"
+                                       asp-route-returnUrl="@Model.Input.ReturnUrl">
+                                        @provider.DisplayName
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (!Model.View.EnableLocalLogin && !Model.View.VisibleExternalProviders.Any())
+        {
+            <div class="alert alert-warning">
+                <strong>Invalid login request</strong>
+                There are no login schemes configured for this request.
+            </div>
+        }
+    </div>
+
+ 
+</body>
+</html>

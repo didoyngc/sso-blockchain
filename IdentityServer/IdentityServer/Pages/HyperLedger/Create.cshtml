@@ -1,0 +1,109 @@
+﻿@page
+@model IdentityServer.Pages.HyperLedger.CreateModel
+@{
+     Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="BİDB Didem YANGEÇ">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon.png">
+    <title>@ViewData["Title"]</title>
+    <link href="/assets/css/morris.css" rel="stylesheet">
+    <link href="/assets/css/jquery.toast.css" rel="stylesheet">
+    <link href="/eliteadmin/style.min.css" rel="stylesheet">
+    <link href="/eliteadmin/custom.css" rel="stylesheet">
+    <link href="/assets/css/oturumSecimi.css" rel="stylesheet">
+    <style>
+    .form-container {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+        max-width: 500px;
+        padding: 30px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-container .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-container .form-control {
+        width: 100%;
+    }
+</style>
+</head>
+<body class="skin-megna fixed-layout">
+    <div class="preloader">
+        <div class="loader">
+            <div class="loader__figure"></div>
+            <p class="loader__label"></p>
+        </div>
+    </div>
+     <div id="main-wrapper"></div>
+     <header class="topbar">
+         <nav class="navbar top-navbar navbar-expand-md navbar-dark">
+             <div class="navbar-header">
+                 <a class="navbar-brand" href="/">
+                    <span class="font-bold" style="color: #ebe4cf;">DUENDE IdentityServer </span>
+                 </a>
+             </div>
+
+             <div class="navbar-collapse">
+                 <ul class="navbar-nav mr-auto"></ul>
+                
+             </div>
+         </nav>
+     </header>
+     <div class="page-wrapper mx-5">
+
+   
+<div class="form-container">
+    <h1 class="mt-4 text-center">Yeni Kullanıcı Oluştur!</h1>
+    <form method="post">
+        <div class="form-group">
+           <label asp-for="User.Owner" class="form-label">Kullanıcı TOTP Secret (boş bırakılırsa oluşturulur)</label>
+            <input asp-for="User.Owner" type="text" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label asp-for="User.ID" class="form-label">Kullanıcı Email</label>
+            <input asp-for="User.ID" type="email" class="form-control" />
+        </div>
+        <div class="d-flex justify-content-between">
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a href="/HyperLedger/Index" class="btn btn-secondary">İptal</a>
+        </div>
+    </form>
+    @if (!string.IsNullOrWhiteSpace(Model.RegistrationMessage))
+    {
+        <div class="alert @(Model.RegistrationSucceeded ? "alert-success" : "alert-danger") mt-3">
+            @Model.RegistrationMessage
+        </div>
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.GeneratedSecret))
+    {
+        <div class="alert alert-info mt-3">
+            <strong>TOTP Secret:</strong> <code>@Model.GeneratedSecret</code>
+        </div>
+    }
+</div>
+ </div>
+  </div>
+ </div>
+    <script src="/assets/js/jquery-3.2.1.min.js"></script>
+    <script src="/assets/js/popper.min.js"></script>
+    <script src="/assets/js/bootstrap.min.js"></script>
+    <script src="/eliteadmin/perfect-scrollbar.jquery.min.js"></script>
+    <script src="/eliteadmin/custom.js"></script>
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/libs/select2/js/select2.min.js"></script>
+</body>
+</html>

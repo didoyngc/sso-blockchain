@@ -1,0 +1,12 @@
+obj/Debug/net10.0/HyperledgerProtos/gateway/Gateway.cs \
+obj/Debug/net10.0/HyperledgerProtos/gateway/GatewayGrpc.cs: HyperledgerProtos/peer/chaincode_event.proto\
+ HyperledgerProtos/msp/msp_principal.proto\
+ HyperledgerProtos/common/policies.proto\
+ HyperledgerProtos/peer/chaincode.proto\
+ /Users/asimsinanyuksel/.nuget/packages/grpc.tools/2.68.1/build/native/include/google/protobuf/timestamp.proto\
+ HyperledgerProtos/peer/proposal_response.proto\
+ HyperledgerProtos/peer/proposal.proto\
+ HyperledgerProtos/common/common.proto\
+ HyperledgerProtos/peer/transaction.proto\
+ HyperledgerProtos/orderer/ab.proto\
+ HyperledgerProtos/gateway/gateway.proto

@@ -1,0 +1,31 @@
+﻿@model List<ManagersInfo>
+
+<div class="row">
+    <div class="col-12">
+        <label style="font-weight:bold;">Departman Adı:</label> <label style="margin-bottom:15px;">@ViewBag.departmentName / @ViewBag.meetingTypeName  </label>
+        <div class="btn waves-effect waves-light btn-success float-right mb-2" data-target=""><i class=" fas fa-plus-circle"></i> Yönetici Ekle</div>
+        @if (Model.Count > 0)
+        {
+            <div class="table-responsive">
+                <h4 class="card-title mt-2 font-bold">Toplantı Yöneticileri</h4>
+                <table class="table table-striped table-hover table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Ad Soyad</th>
+                            <th>Mail</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Count; i++)
+                        {
+                            <tr>
+                                <td>@Model[i].FirstName @Model[i].LastName</td>
+                                <td>@Model[i].Mail</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        </div>
+</div>

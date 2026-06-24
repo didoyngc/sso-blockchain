@@ -1,0 +1,126 @@
+﻿@using Business.Constants
+@using Core.Extensions
+@{
+    Layout = null;
+    var _session = new Session();
+}
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <link rel="stylesheet" href="/MemberBootstrap/memberMeetings.css">
+
+    <link href="/assets/libs/css/morris.css" rel="stylesheet">
+    <link href="/assets/libs/css/jquery.toast.css" rel="stylesheet">
+    <link href="/assets/libs/icheck/skins/square/_all.css" rel="stylesheet" />
+    <link href="/assets/libs/select2/css/select2.min.css" rel="stylesheet" />
+
+    <link href="/eliteadmin/dataTables/css/dataTables.bootstrap4.css" rel="stylesheet" />
+    <link href="/eliteadmin/dataTables/css/responsive.dataTables.min.css" rel="stylesheet" />
+    <link href="/assets/libs/bootstrap-datepicker/bootstrap-datepicker.min.css" rel="stylesheet" />
+    <link href="/assets/libs/bootstrap-datepicker/bootstrap-material-datetimepicker.css" rel="stylesheet" />
+    <link href="/assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="/assets/css/meeting.css" rel="stylesheet" />
+    <link href="/assets/css/chat-app-page.css" rel="stylesheet" />
+
+    <link href="/eliteadmin/dist/css/style.min.css" rel="stylesheet">
+    <link href="/eliteadmin/dist/css/custom.css" rel="stylesheet">
+    <link href="/eliteadmin/dist/css/pages/timeline-vertical-horizontal.css" rel="stylesheet">
+    <script src="/assets/libs/js/jquery-3.6.4.min.js"></script>
+    <script src="/assets/libs/js/popper.min.js"></script>
+    <script src="/assets/libs/js/bootstrap.min.js"></script>
+    <script src="/eliteadmin/dist/js/perfect-scrollbar.jquery.min.js"></script>
+    <script src="/eliteadmin/dist/js/waves.js"></script>
+    <script src="/eliteadmin/dist/js/sidebarmenu.js"></script>
+    <script src="/eliteadmin/dist/js/custom.js"></script>
+    <script src="/assets/libs/js/raphael-min.js"></script>
+    <script src="/assets/libs/js/morris.min.js"></script>
+    <script src="/assets/libs/js/jquery.sparkline.min.js"></script>
+    <script src="/assets/libs/js/jquery.toast.js"></script>
+    <script src="/assets/libs/icheck/icheck.min.js"></script>
+    <script src="/assets/libs/icheck/icheck.init.js"></script>
+    <script src="/Asset/scripts/main.js"></script>
+    <script src="/assets/libs/select2/js/select2.min.js"></script>
+
+    <script src="/eliteadmin/dataTables/js/jquery.dataTables.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/dataTables.responsive.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/dataTables.buttons.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/buttons.flash.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/jszip.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/pdfmake.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/vfs_fonts.js"></script>
+    <script src="/eliteadmin/dataTables/js/buttons.html5.min.js"></script>
+    <script src="/eliteadmin/dataTables/js/buttons.print.min.js"></script>
+    <script src="/eliteadmin/jqueryValidation/jquery.validate.min.js"></script>
+    <script src="/eliteadmin/jqueryValidation/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="/assets/libs/js/moment.js"></script>
+    <script src="/assets/libs/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+    <script src="/assets/libs/bootstrap-datepicker/bootstrap-material-datetimepicker.js"></script>
+    <script src="/assets/js/jquery.tablednd.js"></script>
+    <script src="/assets/js/jquery-ui.js"></script>
+    <script src="/assets/js/chat.js"></script>
+
+
+    <title>Toplantılar - Toplantı Yönetim Sistemi</title>
+
+</head>
+<body>
+    @*  <div id='blocker'> </div> *@
+    <div id="mainDiv" class="backgroundCls" style='background-color:#fff;'>
+        <div id='header'>
+            <div id='header_content' class="backgroundCls">
+                <div id='header_user'>
+                    <div id="header_user">
+                        <span class="user_name">@_session.User.FirstName</span>
+                        <span class="user_name">@_session.User.LastName</span>
+                        <i class="fas fa-angle-down"></i>
+                        <div class="dropdown_menu"><a href="#">Çıkış</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id='content'></div>
+        <div id='footer'>
+            <div id='footer_content' class="backgroundCls">
+                <span style="margin-left:10px;">© 2024 • MSKÜ Bilgi İşlem Daire Başkanlığı </span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $('.date-format').bootstrapMaterialDatePicker({
+                format: 'DD/MM/YYYY HH:mm',
+                lang: 'tr'
+            });
+            GetMeetingsPaging(0);
+            $('#searchText').keyup(function () {
+                var s = $(this).val();
+                if (timera != undefined) clearTimeout(timera);
+                timera = setTimeout(function () {
+                    GetMeetingsPaging(0);
+                }, 500);
+            });
+        });
+        var timera = undefined;
+        function GetMeetingsPaging(id) {
+            var pfilter = $("#searchText").val();
+            CallAjax("/Reporter/PagingAllReporterMeetingsInfo", `searchText=${pfilter}`, ".preloader", function (response) {
+                var results = "";
+                results += "<div id='countId'><a href='/Account/SelectAccount'><div class='text-center text-white p-1 box mb-2 font-medium' style='background: #7c0f32;'> <i class='fas fa-exchange-alt'></i><span class='hidden-folded'> Hesap Değiştir</span></div></a></div><div id='toplantiId'><p id='t_toplantiId'> Toplantılar </p></div>";
+                if (response.data.length > 0) {
+                    for (var i = 0; i < response.data.length; i++) {
+                        var item = response.data[i];
+                        results += "<div class='meeting-content'><a href='/MeetingUser/GetMemberMeeting/" + item.meetingID + "'> <div class='meeting_box' > " + item.toplantiSayisi + " sayılı " + item.meetingTypeName + " Toplantısı<table class='meet_infos' border = '0' cellspacing = '0' cellpadding = '0'> <tbody><tr><td><b>Tarih Saat </b></td > <td>: </td><td> " + item.stringTime + " </td > </tr><tr><td><b>Yer</b></td><td>:</td><td>" + item.location + "</td></tr></tbody></table></div></a></div>";
+                    }
+                }
+                else {
+                    results = "<div class='list-group' role='tablist'>Aradığınız kriterlere uygun sonuç bulunanamamıştır.</div>";
+                }
+                $("#content").html(results);
+            });
+        }
+    </script>
+</body>
+</html>

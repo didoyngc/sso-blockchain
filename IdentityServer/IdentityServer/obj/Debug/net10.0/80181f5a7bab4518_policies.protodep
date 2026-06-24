@@ -1,0 +1,2 @@
+obj/Debug/net10.0/HyperledgerProtos/common/Policies.cs: HyperledgerProtos/msp/msp_principal.proto\
+ HyperledgerProtos/common/policies.proto
