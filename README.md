@@ -232,15 +232,3 @@ POSTGRES_DB=sso_baseline
 port 5433 -> 5432
 ```
 
-## Resubmission Artifacts
-
-Use these for journal resubmission:
-
-- `manuscript_revised.md`
-- `response_to_reviewers.md`
-
-Internal supporting artifacts:
-
-- `REVISION_TEST_RESULTS.md`
-- `FINAL_RESUBMISSION_PREMORTEM.md`
-- `PROJECT_KNOWLEDGE_BASE.md`
